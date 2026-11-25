@@ -122,12 +122,13 @@ const steps = [
           <div>
             <dt>Terminas</dt>
             <dd>
-              Užsakykite bent prieš {{ o.leadDays }} d. Skubu? Parašykite tiesiogiai, pasistengsime.
+              Užsakykite prieš {{ o.leadDays }} d., o šventėms dar anksčiau: populiarios datos
+              užsipildo. Skubu? Parašykite tiesiogiai.
             </dd>
           </div>
           <div>
-            <dt>Avansas</dt>
-            <dd>{{ o.deposit }}</dd>
+            <dt>Mokėjimas</dt>
+            <dd>{{ o.payment }}</dd>
           </div>
           <div>
             <dt>Įmonėms</dt>

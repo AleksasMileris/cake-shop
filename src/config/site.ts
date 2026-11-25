@@ -4,7 +4,7 @@
  *  (All business info lives here — edit this file to update the site.)
  *
  *  Paliktas tuščias laukas ('') tiesiog nebus rodomas svetainėje.
- *  Tonas: kalba prekės ženklas („mes“), be asmeninių detalių.
+ *  Turinys pagal savininkės atsakymus (2026-11-25).
  * ============================================================
  */
 
@@ -17,43 +17,40 @@ export const site = {
   hero: {
     title: 'Rankų darbo desertai jūsų šventėms',
     subtitle:
-      'Tortai, bento tortukai ir macarons pagal užsakymą Klaipėdoje. Atsiimkite patys arba susitarkime dėl pristatymo.',
+      'Tortai, bento tortukai, macarons ir desertai pagal užsakymą Klaipėdoje. Kiekvienas tortas sukuriamas pagal jūsų norus.',
   },
 
-  /** „Apie mus“: trumpai, prekės ženklo balsu. Kiekviena eilutė yra atskira pastraipa. */
+  /** „Apie mus“. Kiekviena eilutė yra atskira pastraipa. */
   about: {
-    title: 'Mažai žodžių, daug skonio',
+    title: 'Estetiška, skanu, išskirtinai',
     paragraphs: [
-      'Saldi Akimirka yra nedidelė konditerijos studija Klaipėdoje. Kepame tortus, bento tortukus, macarons ir desertus pagal užsakymą.',
-      'Turime aiškų pasirinkimą skonių ir variantų, kuriuos darome geriausiai. Todėl kiekvienas tortas toks pat geras kaip ir praėjęs.',
+      'Kiekvieną tortą kuriame individualiai, pagal jūsų norus ir progą. Skonių pasirinkimas platus, nes mėgstame eksperimentuoti.',
+      'Visus sluoksnius gaminame patys iš aukštos kokybės produktų: be pusfabrikačių ir be kibiruose pirktų įdarų.',
+      'Didžiausias džiaugsmas mums yra išgirsti, kad su meile pagamintas tortas papuošė jūsų šventę.',
     ],
   },
 
   contact: {
-    phone: '', // pvz. '+370 600 00000'
-    email: '', // pvz. 'info@saldiakimirka.lt'
+    phone: '', // savininkė sutiko rodyti, bet numeris dar neatsiųstas
+    email: '', // sutiko rodyti, adresas dar neatsiųstas
     instagram: 'https://www.instagram.com/saldi_akimirka6/',
     instagramHandle: '@saldi_akimirka6',
-    facebook: '', // pvz. 'https://facebook.com/...'
-    address: 'Klaipėda', // tikslus atsiėmimo adresas, jei norite
-    hours: '', // pvz. 'I–V 9:00–18:00'
+    facebook: '', // sutiko rodyti, nuoroda dar neatsiųsta
+    address: 'Klaipėda', // tikslų atsiėmimo adresą rodyti galima, kai bus atsiųstas
+    hours: '',
   },
 
   ordering: {
-    /** Standartinis užsakymo terminas dienomis. Išimtys derinamos tiesiogiai. */
-    leadDays: 5,
-    pickup: 'Atsiėmimas Klaipėdoje',
-    delivery: 'Pristatymas galimas susitarus',
-    /** Avanso taisyklė (tik tortams). */
-    deposit:
-      'Atsiimant vietoje avanso nereikia. Užsakant su pristatymu, tortams imamas avansas pagal svorį.',
+    /** Standartinis užsakymo terminas. Išimtys derinamos tiesiogiai. */
+    leadDays: '4–5',
+    pickup: 'Atsiėmimas Klaipėdoje visada galimas',
+    delivery: 'Pristatymas galimas, kaina priklauso nuo atstumo ir laiko',
+    /** Šiuo metu avanso neimama. Avansas (apie pusę sumos) gali būti įvestas vėliau. */
+    payment: 'Avanso šiuo metu neimame. Atsiimdami mokate grynais arba pavedimu.',
   },
 
-  /**
-   * Specialūs poreikiai: TIK tai, ką tikrai darote. Patikslinkite sąrašą!
-   * Tuščias masyvas – skiltis nerodoma.
-   */
-  dietOptions: ['Be laktozės', 'Be glitimo', 'Mažiau saldus'],
+  /** Specialūs poreikiai: TIK tai, ką tikrai darote. Tuščias masyvas – skiltis nerodoma. */
+  dietOptions: ['Be glitimo', 'Mažiau saldūs'],
 
   /** Pasitikėjimo eilutė, pvz. 'Veikla registruota VMVT'. Rodyti tik kai tikrai sutvarkyta. */
   registration: '',
@@ -65,7 +62,7 @@ export const offers: Offer[] = [
   {
     icon: '🎂',
     title: 'Šventiniai tortai',
-    text: 'Gimtadieniams, krikštynoms, jubiliejams. Su uogomis, gėlėmis ar užrašu.',
+    text: 'Gimtadieniams, krikštynoms, jubiliejams. Dizainas pagal jūsų norus.',
   },
   {
     icon: '🍱',
@@ -75,12 +72,12 @@ export const offers: Offer[] = [
   {
     icon: '🌸',
     title: 'Macarons',
-    text: 'Prancūziški sausainiai įvairiais skoniais, supakuoti dovanai.',
+    text: 'Prancūziški sausainiai dėžutėse po 4, 8 ar 16 vnt.',
   },
   {
     icon: '🍓',
     title: 'Desertai',
-    text: 'Mažesni saldumynai jūsų šventei ar susibūrimui.',
+    text: 'Desertai indeliuose, mini desertai ir sausainiai.',
   },
 ]
 
@@ -103,14 +100,11 @@ export const gallery: { src: string; alt: string }[] = [
 /** Pagrindinė (hero) nuotrauka. */
 export const heroImage = '/gallery/hero.jpg'
 
-/**
- * Puslapis „Įmonėms“. Pradžioje gaminama namų virtuvėje,
- * todėl siūlomi nedidelės apimties užsakymai.
- */
+/** Puslapis „Įmonėms“. Savininkė atvira įvairiems pasiūlymams. */
 export const business = {
   title: 'Desertai įmonėms',
   intro:
-    'Darbuotojų šventės, dovanos klientams ar nedidelis susibūrimas biure. Priimame nedidelės apimties užsakymus, kad kokybė liktų tokia pati.',
+    'Darbuotojų šventės, dovanos klientams ar renginiai. Esame atviri pasiūlymams: parašykite, ir aptarsime apimtį bei terminus.',
   services: [
     {
       title: 'Darbuotojų šventės',
@@ -118,23 +112,23 @@ export const business = {
     },
     {
       title: 'Dovanos klientams',
-      text: 'Macarons dėžutės ar bento tortukai su jūsų žinute šventėms ir padėkoms.',
+      text: 'Macarons dėžutės, bento tortukai ar tortų dovanų sertifikatai šventėms ir padėkoms.',
     },
     {
-      title: 'Nedideli renginiai',
-      text: 'Tortai ir desertai mažesniems biuro susibūrimams. Apimtį suderiname iš anksto.',
+      title: 'Renginiai',
+      text: 'Tortai, desertai indeliuose ir mini desertai. Dideli tortai gali būti surinkti vietoje.',
     },
     {
       title: 'Pasikartojantys užsakymai',
-      text: 'Reguliarūs nedideli užsakymai biurui ar kavinei. Grafiką suderiname vieną kartą.',
+      text: 'Reguliarūs užsakymai biurui ar kavinei. Grafiką suderiname vieną kartą.',
     },
   ],
-  invoices: 'Išrašome sąskaitas faktūras.',
+  invoices: 'Išrašome sąskaitas faktūras ir dovanų sertifikatus.',
 }
 
 /**
- * MENIU (puslapis /meniu). Fiksuotas pasirinkimas: tik tai, ką tikrai gaminate.
- * `price` tuščias – kaina nerodoma. `tags` – pvz. 'Be laktozės'. `image` – nuotrauka iš public/.
+ * MENIU (puslapis /meniu). Fiksuotas pasirinkimas pagal savininkės atsakymus.
+ * `price` tuščias – kaina nerodoma. `tags` – žymės. `image` – nuotrauka iš public/.
  * Šis sąrašas vėliau bus tortų konstruktoriaus pagrindas.
  */
 export type MenuItem = { name: string; desc?: string; price?: string; tags?: string[] }
@@ -146,81 +140,74 @@ export type MenuCategory = {
   items: MenuItem[]
 }
 
-/**
- * ⚠ KOL TRUE, puslapyje rodomas pranešimas „Pavyzdinis meniu“.
- * Visi skoniai ir kainos žemiau yra PAVYZDŽIAI. Pakeitę tikrais, nustatykite false.
- */
-export const menuIsExample = true
+/** KOL TRUE, puslapyje rodomas pranešimas „Pavyzdinis meniu“. */
+export const menuIsExample = false
 
 export const menu: MenuCategory[] = [
   {
     id: 'tortai',
     title: 'Šventiniai tortai',
-    note: 'Nuo 1,5 kg. Dydis ir dizainas derinami užsakant.',
+    note: 'Biskvitą ir kremą renkatės patys. Dydis ir dizainas derinami užsakant.',
     image: '/gallery/4.jpg',
     items: [
+      { name: 'Tortas su minimaliu papuošimu', price: '30 €/kg' },
       {
-        name: 'Vanilė ir braškės',
-        desc: 'Vanilinis biskvitas, maskarponės kremas, braškių įdaras',
-        price: '32 €/kg',
-        tags: ['Populiariausias'],
+        name: 'Figūrėlės ar foto aplikacija',
+        desc: 'Priklauso nuo dizaino',
+        price: '+5–10 €',
+      },
+      { name: 'Biskvitai', desc: 'Vanilinis · Šokoladinis (kakavinis) · Aguoninis' },
+      {
+        name: 'Kremai',
+        desc: 'Kreminio sūrio · Maskarponės · Nutella · Biscoff · Bananinis · įvairūs ganašai ir kiti',
       },
       {
-        name: 'Šokoladas ir avietės',
-        desc: 'Šokoladinis biskvitas, šokoladinis ganašas, avietių įdaras',
-        price: '34 €/kg',
-      },
-      {
-        name: 'Sūri karamelė',
-        desc: 'Vanilinis biskvitas, karamelinis kremas, sūrios karamelės sluoksnis',
-        price: '34 €/kg',
-      },
-      {
-        name: 'Citrina ir mėlynės',
-        desc: 'Citrininis biskvitas, jogurtinis kremas, mėlynių įdaras',
-        price: '32 €/kg',
-        tags: ['Be laktozės'],
-      },
-      {
-        name: 'Pistacija ir vyšnios',
-        desc: 'Pistacijų biskvitas, pistacijų kremas, vyšnių įdaras',
-        price: '38 €/kg',
+        name: 'Didelis tortas su surinkimu vietoje',
+        desc: 'Kai tortas netelpa pro duris ar į šaldytuvą, atvežame ir surenkame vietoje',
+        price: 'kaina derinama',
       },
     ],
   },
   {
     id: 'bento',
     title: 'Bento tortukai',
-    note: 'Apie 400 g, 2 asmenims. Užrašas ar paprastas piešinys įskaičiuotas.',
+    note: 'Mažiausias mūsų tortas, apie 500–600 g. Su užrašu ar piešiniu.',
     image: '/gallery/2.jpg',
-    items: [
-      { name: 'Bento tortukas', desc: 'Skonis iš tortų sąrašo', price: '22 €' },
-      { name: 'Bento + 2 macarons', desc: 'Dovanų dėžutėje', price: '26 €' },
-    ],
+    items: [{ name: 'Bento tortukas', price: '15 €' }],
   },
   {
     id: 'macarons',
     title: 'Macarons',
-    note: 'Galima rinktis kelis skonius vienoje dėžutėje.',
     image: '/gallery/5.jpg',
     items: [
-      { name: 'Dėžutė, 6 vnt.', price: '12 €' },
-      { name: 'Dėžutė, 12 vnt.', price: '22 €' },
-      {
-        name: 'Skoniai',
-        desc: 'Avietiniai · Pistacijų · Sūrios karamelės · Vanilės · Šokolado',
-      },
+      { name: 'Dėžutė, 4 vnt.', price: '10 €' },
+      { name: 'Dėžutė, 8 vnt.', price: '20 €' },
+      { name: 'Dėžutė, 16 vnt.', price: '40 €' },
     ],
   },
   {
     id: 'desertai',
     title: 'Desertai',
-    note: 'Užsakoma nuo 6 vnt. vieno skonio.',
     image: '/gallery/7.jpg',
     items: [
-      { name: 'Tiramisu indelyje', price: '4,50 €/vnt.' },
-      { name: 'Sūrio pyragėlis su uogomis', price: '4 €/vnt.', tags: ['Be glitimo'] },
-      { name: 'Šokoladinis musas', price: '4 €/vnt.' },
+      { name: 'Desertai indeliuose', price: '2,50–3 €/vnt.' },
+      { name: 'Mini desertai', desc: 'Kaina pagal kiekį ir rūšį' },
+      { name: 'Sausainiai', desc: 'Kaina pagal kiekį' },
+    ],
+  },
+  {
+    id: 'specialus',
+    title: 'Specialūs pageidavimai',
+    items: [
+      {
+        name: 'Be glitimo',
+        desc: 'Galima pagaminti, bet brangiau, nes reikia daugiau ir kitokių produktų.',
+      },
+      {
+        name: 'Mažiau saldūs',
+        desc: 'Gaivesni tortai su uogų pertepimu. Vis dėlto tai desertas, todėl šiek tiek saldus visada.',
+      },
+      { name: 'Be laktozės', desc: 'Šiuo metu negaminame.' },
     ],
   },
 ]

@@ -40,15 +40,15 @@ const o = site.ordering
         <dl class="terms">
           <div>
             <dt>Terminas</dt>
-            <dd>Bent prieš {{ o.leadDays }} d. Skubu? Parašykite tiesiogiai.</dd>
+            <dd>Prieš {{ o.leadDays }} d. Skubu? Parašykite tiesiogiai.</dd>
           </div>
           <div>
             <dt>Atsiėmimas</dt>
             <dd>{{ o.pickup }}. {{ o.delivery }}.</dd>
           </div>
           <div>
-            <dt>Avansas</dt>
-            <dd>{{ o.deposit }}</dd>
+            <dt>Mokėjimas</dt>
+            <dd>{{ o.payment }}</dd>
           </div>
         </dl>
       </div>
@@ -58,8 +58,9 @@ const o = site.ordering
         <div>
           <h2>Netrukus: susikurkite tortą patys</h2>
           <p>
-            Čia atsiras tortų konstruktorius: pasirinksite dydį, biskvitą, kremą ir puošybą,
-            matysite kainą iš karto, išsirinksite datą ir sumokėsite avansą.
+            Čia atsiras tortų konstruktorius: pasirinksite dydį, biskvitą, kremą ir bazinį
+            papuošimą, matysite kainą iš karto ir išsirinksite datą. Norite išskirtinio dizaino?
+            Parašykite ar paskambinkite ir atsiųskite savo idėją.
           </p>
         </div>
       </div>

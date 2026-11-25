@@ -1,24 +1,35 @@
 # Decisions & lessons learned
 
 Record of what was decided for the cake-shop site and why, so the same questions are not asked again.
-Last updated: 2026-11-19.
+Last updated: 2026-11-25 (owner's round-2 answers added).
 
-## The business (from the owner questionnaire)
+## The business (from the owner questionnaire, rounds 1 and 2)
 
-- Working name **Saldi Akimirka** ("Tortai & Desertai"), Klaipėda, Instagram `@saldi_akimirka6`. Final name and logo still open; the AI baker-girl avatar on Instagram is only a placeholder.
-- **Brand voice only** ("mes"). No owner name, photo or personal story on the site: owner finds that TMI.
-- **Fixed, limited menu**, including a few diet options (lactose-free etc.). Never promise "we make anything": many variants cost more time than they bring.
-- **Pickup is the default.** Delivery is possible by arrangement.
-- **Deposit:** none for pickup. Online/app orders with delivery pay a deposit per kg (cakes only).
-- **Lead time:** a standard number of days is shown; exceptions are handled by contacting directly.
-- Starts in a **home kitchen**, so only **small company (B2B) orders**. Will be *individuali veikla*, VMVT registration / hygiene certificate in progress, **can issue invoices**.
-- Instagram photos may be used until a new photoshoot.
+Where Aleksas and the owner answered differently, the **owner's answer wins** (round 2, 2026-11-25).
 
-Still missing from the owner: flavors (biscuits, creams, fillings), prices, sizes, exact diet list, phone/email, pickup address and hours, deposit amount per kg, standard lead days, largest B2B order. Questionnaire (round 2, with Aleksas' answers): https://claude.ai/artifact/Jo23fDief3BV8gPuNr86q2
+- Working name **Saldi Akimirka** ("Tortai & Desertai"), Klaipėda, Instagram `@saldi_akimirka6`. Final name and logo still open ("dar galvoju"); the AI baker-girl avatar on Instagram is only a placeholder.
+- Three words customers should use: **estetiškas, skanus, išskirtinis**. Inspirations: Airomi, Macaroons Art (no favourites beyond that).
+- **Owner's name and photo are OK** on the site (changed from round 1), so the page doesn't feel like a dry product list. Not added yet: needs the name and a photo.
+- What makes the cakes different: each cake **designed individually** to the customer's wishes, **wide flavor variety**, all layers made in-house from **high-quality products, no semi-finished or bucket fillings**. Owner loves baking, experimenting and good feedback ("made with love").
+- **Products:** celebration cakes, bento cakes, macarons, cookies (sausainiai), desserts in jars, mini desserts.
+- **Biscuits:** vanilla, chocolate/cocoa, poppy seed. **Creams:** cream cheese, mascarpone, Nutella, Biscoff, banana and more, plus various ganaches.
+- **Prices:** cake 30 €/kg with minimal decoration; figurines or photo print +5–10 €; bento 15 €; macarons 4 pcs 10 €, 8 pcs 20 €, 16 pcs 40 €; desserts in jars 2,50–3 €. Prices are shown on the site.
+- **Sizes:** smallest is bento (~500–600 g). No upper limit: large cakes can be delivered and assembled on site (priced separately).
+- **Diet:** gluten-free possible but more expensive; less sweet possible (fresher cakes with berry layers); **lactose-free not offered**. Keep the list fixed: never "we make anything".
+- **Lead time 4–5 days** (simple decor ideally 3–4); order early, popular dates fill up. Exceptions by direct contact.
+- **No deposit for now** (trust). If no-shows become a problem, a deposit of about half the price may be introduced. Payment at pickup: **cash or bank transfer**.
+- **Pickup always possible**; exact pickup address may be shown. Delivery priced by distance, time and fuel.
+- Capacity: no fixed number; same-type cakes are faster to make in quantity.
+- **B2B:** home kitchen for now (a cake plus small dessert quantities); owner says **no limits, open to offers**. *Individuali veikla* (maybe MB later), **can issue invoices and cake gift certificates**.
+- **Builder idea (owner):** base decorations, chosen flavors and sizes with visible price; for a design not in the list, contact by phone or Messenger and send the idea.
+- Instagram photos may be used now; a **photoshoot of the base options** is planned.
+
+Still missing: the actual phone number, email, Facebook link and pickup address (owner agreed to show all of them), opening hours, owner's name and photo, mini dessert and cookie prices, final business name and logo.
 
 ## Design
 
 - Base color **ivory / bone** (`--bone` in `src/assets/main.css`), berry red accent, gold details.
+- **Open:** the owner would pair ivory with **gold**, or **black / dark brown** for some details, which isn't berry red. Decide with Aleksas whether to switch the accent before changing it.
 - **Rounded corners are wanted.** What is not wanted is the Bootstrap look. **No UI libraries**: all CSS is hand-written.
 - **No decorative motion**: no burger→X morphing, no sliding panels, no wiggling icons.
 - The **first home-page version** is the preferred look: arched hero photo with round rotated "Rankų darbas" badge, product cards with icon circles, pink "Kaip užsisakyti" section.
@@ -42,9 +53,9 @@ Still missing from the owner: flavors (biscuits, creams, fillings), prices, size
 - Stack: Vue 3 + Vite + TypeScript, Pinia (for the future cart/builder), vue-router.
 - All texts, contacts, menu and business rules live in **`src/config/site.ts`**. Empty fields are hidden on the site.
 - **Phone app = installable web app (PWA)** from this same code, not a store app. Not built yet.
-- **Cake builder** (later, on `/parduotuve`): design a cake from the fixed menu, see price live, pick a date in a calendar, pay a deposit.
+- **Cake builder** (later, on `/parduotuve`): pick size, biscuit, cream and a base decoration from the fixed menu, see the price live (30 €/kg + extras), pick a date in a calendar. No deposit for now (owner, 2026-11-25), so payment can stay "at pickup". Custom designs go to phone/Messenger.
 - **Įmonėms page now**, company accounts / recurring orders only if real demand appears.
-- `/meniu` currently shows **example flavors and prices** with a visible "Pavyzdinis meniu" notice. Replace `menu` in `site.ts` with real data and set `menuIsExample = false`.
+- `/meniu` shows the **owner's real prices and options** (since 2026-11-25, `menuIsExample = false`). It lists biscuits and creams separately because the customer combines them, which is also how the builder should work.
 
 ## Market notes (Nov 2026)
 
