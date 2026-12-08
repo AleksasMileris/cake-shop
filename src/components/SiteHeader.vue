@@ -137,7 +137,7 @@ onBeforeUnmount(() => {
   cursor: pointer;
 }
 .menu-btn:hover {
-  color: var(--berry);
+  color: var(--accent);
 }
 .menu-btn svg {
   width: 22px;
@@ -175,7 +175,7 @@ onBeforeUnmount(() => {
   background: var(--bone);
 }
 .dropdown a.current {
-  color: var(--berry);
+  color: var(--accent);
 }
 .dropdown-extra {
   margin-top: 0.35rem;

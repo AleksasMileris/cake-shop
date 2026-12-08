@@ -249,8 +249,8 @@ const steps = [
   place-items: center;
   text-align: center;
   border-radius: 50%;
-  background: var(--berry);
-  color: var(--white);
+  background: var(--accent);
+  color: var(--accent-ink);
   font-family: var(--font-display);
   font-style: italic;
   font-size: 1.15rem;
@@ -297,7 +297,7 @@ const steps = [
   width: 52px;
   height: 52px;
   border-radius: 50%;
-  background: var(--blush-soft);
+  background: var(--soft);
   font-size: 1.5rem;
   margin-bottom: 1.1rem;
 }
@@ -317,7 +317,7 @@ const steps = [
   letter-spacing: 0.12em;
   text-transform: uppercase;
   text-decoration: none;
-  color: var(--berry);
+  color: var(--accent);
   border-bottom: 1px solid currentColor;
   padding-bottom: 2px;
 }
@@ -342,8 +342,8 @@ const steps = [
 .diet li {
   font-size: 0.85rem;
   font-weight: 700;
-  color: var(--berry);
-  border: 1px solid color-mix(in srgb, var(--berry) 35%, transparent);
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
   border-radius: 999px;
   padding: 0.3rem 0.85rem;
 }
@@ -373,7 +373,7 @@ const steps = [
   padding-bottom: 2px;
 }
 .more-link:hover {
-  color: var(--berry);
+  color: var(--accent);
 }
 .gallery-grid {
   display: grid;
@@ -383,10 +383,10 @@ const steps = [
 
 /* KAIP UŽSISAKYTI – rausvas fonas kaip pirmoje versijoje */
 .steps-section {
-  background: var(--blush-soft);
+  background: var(--soft);
 }
 .steps-section .terms > div {
-  border-color: color-mix(in srgb, var(--berry) 18%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 18%, transparent);
 }
 .steps {
   list-style: none;
@@ -405,7 +405,7 @@ const steps = [
   font-family: var(--font-display);
   font-size: 3rem;
   line-height: 1;
-  color: var(--berry);
+  color: var(--accent);
   font-style: italic;
 }
 .steps h3 {
@@ -435,7 +435,7 @@ const steps = [
   font-size: 0.98rem;
 }
 .terms a {
-  color: var(--berry);
+  color: var(--accent);
   font-weight: 700;
 }
 
@@ -486,7 +486,7 @@ dd a {
   text-decoration: none;
 }
 dd a:hover {
-  color: var(--berry);
+  color: var(--accent);
 }
 
 /* EKRANŲ DYDŽIAI */

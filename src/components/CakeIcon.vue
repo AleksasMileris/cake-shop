@@ -36,20 +36,20 @@
   stroke-width: 1.4;
 }
 .drip {
-  fill: var(--blush);
+  fill: var(--icing);
   stroke: currentColor;
   stroke-width: 1.2;
   stroke-linejoin: round;
 }
 .candle {
-  fill: var(--berry);
+  fill: var(--accent);
 }
 .flame {
   fill: var(--gold);
   transform-origin: 16px 6px;
 }
 .berry-dots {
-  stroke: var(--berry);
+  stroke: var(--accent);
   stroke-width: 2.4;
   stroke-linecap: round;
 }

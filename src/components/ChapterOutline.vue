@@ -126,7 +126,7 @@ onBeforeUnmount(() => {
   top: 0;
   width: 1px;
   height: calc(var(--p) * 100%);
-  background: var(--berry);
+  background: var(--accent);
   transition: height 0.15s linear;
 }
 .rail-list a {
@@ -156,15 +156,15 @@ onBeforeUnmount(() => {
     border-color 0.2s;
 }
 .rail-list a.past .mark {
-  border-color: var(--berry);
+  border-color: var(--accent);
 }
 .rail-list a.on {
-  color: var(--berry);
+  color: var(--accent);
   font-weight: 700;
 }
 .rail-list a.on .mark {
-  background: var(--berry);
-  border-color: var(--berry);
+  background: var(--accent);
+  border-color: var(--accent);
 }
 .rail-cta {
   margin-top: 1.75rem;
@@ -240,7 +240,7 @@ onBeforeUnmount(() => {
   border-bottom: 0;
 }
 .dock-menu a.on {
-  color: var(--berry);
+  color: var(--accent);
 }
 .dock-progress {
   position: absolute;
@@ -248,7 +248,7 @@ onBeforeUnmount(() => {
   left: 0;
   right: 0;
   height: 2px;
-  background: var(--berry);
+  background: var(--accent);
   transform-origin: left;
 }
 

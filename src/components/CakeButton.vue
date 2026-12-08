@@ -76,25 +76,25 @@ svg {
   fill: var(--gold);
 }
 .candle {
-  fill: var(--berry);
+  fill: var(--accent);
 }
 .tier-top {
   fill: var(--bone-light);
 }
 .outline {
   fill: none;
-  stroke: var(--berry);
+  stroke: var(--accent);
   stroke-width: 1.3;
 }
 .tier-bottom {
-  fill: var(--berry);
+  fill: var(--accent);
   transition: fill 0.2s;
 }
 .icing {
-  fill: var(--blush);
+  fill: var(--icing);
 }
 .label {
-  fill: var(--white);
+  fill: var(--accent-ink);
   font-family: var(--font-body);
   font-size: 10.5px;
   font-weight: 700;
@@ -108,7 +108,7 @@ svg {
 }
 .cake-btn:hover .tier-bottom,
 .cake-btn.router-link-active .tier-bottom {
-  fill: var(--berry-dark);
+  fill: var(--accent-hover);
 }
 @media (max-width: 640px) {
   .cake-btn {

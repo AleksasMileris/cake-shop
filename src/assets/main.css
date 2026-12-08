@@ -1,20 +1,22 @@
 /*
- * Spalvos: dramblio kaulo (ivory / bone) pagrindas visai temai,
- * uogų raudona akcentui, aukso detalės. Apvalūs kampai, bet be „bootstrap“ šablonų.
+ * Spalvos: „Espresso“ (savininkės pasirinkimas, 2026-12).
+ * Dramblio kaulo pagrindas, beveik juoda ruda akcentui, auksinės detalės.
+ * Norėdami pakeisti visos svetainės spalvas, keiskite tik šias reikšmes.
+ * Apvalūs kampai, bet be „bootstrap“ šablonų.
  */
 :root {
   --bone: #f1eadc; /* pagrindinis fonas */
-  --bone-light: #f8f4ec; /* pakeltos plokštumos */
+  --bone-light: #f8f4ec; /* pakeltos plokštumos (kortelės) */
   --bone-deep: #e6dccb; /* alternatyvios sekcijos */
-  --blush: #e8b4b1;
-  --blush-soft: #efd9d3;
-  --berry: #8e2f45;
-  --berry-dark: #6f2235;
-  --gold: #a8832f;
-  --ink: #33241f;
-  --ink-soft: #6a574e;
+  --soft: #e4d9c7; /* švelnūs fonai: ikonų apskritimai, „Kaip užsisakyti“ */
+  --icing: #c9a55a; /* glajus ant torto mygtuko */
+  --accent: #2b211c; /* mygtukai, kainos, ženkliukas: espresso */
+  --accent-hover: #46362d;
+  --accent-ink: #f3e9d6; /* tekstas ant akcento */
+  --gold: #a8843a; /* smulkios detalės, antraštės virš pavadinimų */
+  --ink: #1f1915; /* pagrindinis tekstas */
+  --ink-soft: #5f5247;
   --line: #d9cdb8;
-  --white: #fffdf8;
 
   --font-display: 'Cormorant Garamond', Georgia, serif;
   --font-body: 'Nunito Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -117,11 +119,11 @@ h3 {
   cursor: pointer;
 }
 .btn-primary {
-  background: var(--berry);
-  color: var(--white);
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 .btn-primary:hover {
-  background: var(--berry-dark);
+  background: var(--accent-hover);
 }
 .btn-ghost {
   border-color: var(--ink);
@@ -133,7 +135,7 @@ h3 {
 }
 
 :focus-visible {
-  outline: 2px solid var(--berry);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 

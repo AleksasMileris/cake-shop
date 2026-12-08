@@ -28,8 +28,8 @@ Still missing: the actual phone number, email, Facebook link and pickup address 
 
 ## Design
 
-- Base color **ivory / bone** (`--bone` in `src/assets/main.css`), berry red accent, gold details.
-- **Open:** the owner would pair ivory with **gold**, or **black / dark brown** for some details, which isn't berry red. Decide with Aleksas whether to switch the accent before changing it.
+- Colors: **"Espresso"**, chosen by the owner (Dec 2026) from three options (A berry red, B gold, C espresso; comparison image `../spalvu-variantai.png`). Ivory/bone base, near-black brown accent (`--accent: #2b211c`) for buttons, prices and the badge, gold for details and the cake icing.
+- All colors live as tokens at the top of `src/assets/main.css` with neutral names (`--accent`, `--soft`, `--icing`, `--gold`…). A future palette change is a one-file edit.
 - **Rounded corners are wanted.** What is not wanted is the Bootstrap look. **No UI libraries**: all CSS is hand-written.
 - **No decorative motion**: no burger→X morphing, no sliding panels, no wiggling icons.
 - The **first home-page version** is the preferred look: arched hero photo with round rotated "Rankų darbas" badge, product cards with icon circles, pink "Kaip užsisakyti" section.
@@ -65,6 +65,7 @@ Still missing: the actual phone number, email, Facebook link and pickup address 
 
 ## Lessons learned (working notes)
 
+- If the page shows styles that don't match the files (even after a hard reload), the long-running Vite dev server is stale: stop it and run `npm run dev` again.
 - Don't split one file edit into "delete block" + "append block" while the Vite dev server runs: it may cache the half-written file (blank page, "does not provide an export"). Fix: `touch` the file and reload.
 - On this Windows machine, very long Bash heredocs can fail to parse; write large files with the editor/Write tool instead. Python is not installed.
 - Requests are often short and mixed English/Lithuanian. When a word is ambiguous (e.g. "menu" = the ☰ dropdown, not the `/meniu` page), ask or state the interpretation first.

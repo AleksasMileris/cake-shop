@@ -100,7 +100,7 @@ const o = site.ordering
   text-decoration: none;
 }
 .others a:hover {
-  color: var(--berry);
+  color: var(--accent);
 }
 .terms {
   background: var(--bone-light);
@@ -134,10 +134,10 @@ dd {
   display: flex;
   gap: 1.25rem;
   align-items: center;
-  border: 1.5px dashed var(--blush);
+  border: 1.5px dashed var(--icing);
   border-radius: var(--radius);
   padding: 1.5rem 1.8rem;
-  color: var(--berry);
+  color: var(--accent);
 }
 .soon-cake {
   width: 48px;

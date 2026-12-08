@@ -62,7 +62,7 @@ const year = new Date().getFullYear()
   font-size: 0.95rem;
 }
 .links a:hover {
-  color: var(--blush);
+  color: var(--icing);
 }
 .copy {
   grid-column: 1 / -1;

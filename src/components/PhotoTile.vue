@@ -39,7 +39,7 @@ const failed = ref(false)
   aspect-ratio: 4 / 5;
   border-radius: var(--radius);
   overflow: hidden;
-  background: var(--blush-soft);
+  background: var(--soft);
 }
 .tone-1 {
   background: var(--bone-deep);
@@ -48,7 +48,7 @@ const failed = ref(false)
   background: #e9dfcd;
 }
 .tone-3 {
-  background: #f3dede;
+  background: #ece3d3;
 }
 img {
   width: 100%;
@@ -68,7 +68,7 @@ img {
   gap: 0.75rem;
   padding: 1rem;
   text-align: center;
-  color: var(--berry);
+  color: var(--accent);
   opacity: 0.75;
   font-size: 0.85rem;
 }

@@ -142,7 +142,7 @@ import { menu, menuIsExample, site } from '@/config/site'
 }
 .item-price {
   font-weight: 700;
-  color: var(--berry);
+  color: var(--accent);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
@@ -161,8 +161,8 @@ import { menu, menuIsExample, site } from '@/config/site'
 .tags li {
   font-size: 0.75rem;
   font-weight: 700;
-  color: var(--berry);
-  border: 1px solid color-mix(in srgb, var(--berry) 35%, transparent);
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
   border-radius: 999px;
   padding: 0.1rem 0.6rem;
 }
