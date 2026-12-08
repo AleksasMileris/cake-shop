@@ -63,6 +63,7 @@ Rejected palettes: A berry red, B gold (comparison image `../spalvu-variantai.pn
 - **Steps that depend on each other unlock in order.** A locked step is dimmed with a one-line note saying what to choose first, and a finished step shows a gold ✓.
 - **Phone first.** Most visitors come from phones, so check every page at ~390px. In the builder on phones, the cake drawing also appears inside the flavor step, and two tiers are shown one at a time with an "Apatinis | Viršutinis" switch, so the choices sit right under the layers.
 - **Never lose what people chose.** Builder and checkout choices are saved in the browser (`localStorage`) and survive a refresh or a tab switch. There is always an **"Išvalyti pasirinkimus"** (clear selections) button next to the cake, with a second-tap confirmation instead of a dialog.
+- **The layer list itself looks like a cake:** narrow, rows touching, tinted with the chosen flavor, sitting on a plate line, with the top tier narrower than the bottom (D44).
 - **Drawings stay flat and simple** (`CakePreview.vue`: a side view to scale with numbered layers). 3D is overkill.
 - **Prices use café-menu leaders** (name ······ price) in the display font.
 

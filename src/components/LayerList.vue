@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { builder } from '@/config/builder'
 import { biscuitLabel, fillingLabel, type TierStack } from '@/lib/cake'
 import type { ActiveLayer } from './CakePreview.vue'
 
@@ -23,6 +24,10 @@ const rows = computed(() => {
   return out
 })
 
+/** Pasirinkto skonio spalva: eilutės nusidažo kaip tikri torto sluoksniai. */
+const layerColor = (kind: 'b' | 'f', value: string) =>
+  (kind === 'b' ? builder.biscuits : builder.fillings).find((o) => o.id === value)?.color
+
 const isActive = (kind: 'b' | 'f', index: number) =>
   !!props.active &&
   props.active.tier === props.tier &&
@@ -31,7 +36,9 @@ const isActive = (kind: 'b' | 'f', index: number) =>
 </script>
 
 <template>
-  <div class="tier">
+  <!-- Siauras, sluoksnis prie sluoksnio, ant „lėkštės“: sąrašas pats atrodo kaip tortas.
+       Viršutinis aukštas siauresnis už apatinį. -->
+  <div class="tier" :class="{ top: tier === 1 }">
     <p class="tier-title">{{ title }}</p>
     <ol class="rows">
       <li v-for="r in rows" :key="`${r.kind}${r.index}`">
@@ -42,6 +49,7 @@ const isActive = (kind: 'b' | 'f', index: number) =>
             r.kind === 'b' ? 'biscuit' : 'filling',
             { on: isActive(r.kind, r.index), empty: !r.value },
           ]"
+          :style="r.value ? { '--layer': layerColor(r.kind, r.value) } : undefined"
           :aria-pressed="isActive(r.kind, r.index)"
           @click="$emit('select', r.kind, r.index)"
         >
@@ -57,14 +65,23 @@ const isActive = (kind: 'b' | 'f', index: number) =>
         </button>
       </li>
     </ol>
+    <span class="plate" aria-hidden="true" />
   </div>
 </template>
 
 <style scoped>
+/* siauras „tortas“ stulpelio centre; viršutinis aukštas siauresnis */
 .tier {
   display: grid;
   gap: 0.4rem;
   min-width: 0;
+  width: 100%;
+  max-width: 290px;
+  justify-self: center;
+  align-content: start;
+}
+.tier.top {
+  max-width: min(240px, 80%);
 }
 .tier-title {
   font-size: 0.75rem;
@@ -72,38 +89,50 @@ const isActive = (kind: 'b' | 'f', index: number) =>
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--gold);
+  text-align: center;
 }
 .rows {
   list-style: none;
   padding: 0;
   margin: 0;
   display: grid;
-  gap: 4px;
+  gap: 2px;
 }
 .row {
   width: 100%;
   display: grid;
-  grid-template-columns: 26px 5.5rem 1fr;
+  grid-template-columns: 22px auto 1fr;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.45rem 0.7rem;
+  gap: 0.45rem;
+  padding: 0.5rem 0.6rem;
   border: 1.5px solid var(--line);
   /* biskvitas: suapvalintas, bet kampuotas, kaip keptas lakštas */
   border-radius: 6px;
-  background: var(--bone);
+  /* pasirinkus skonį eilutė nusidažo jo spalva (švelniai, kad tekstas liktų įskaitomas) */
+  background: color-mix(in srgb, var(--layer, var(--bone)) 38%, var(--bone));
   color: var(--ink);
   font: inherit;
-  font-size: 0.88rem;
+  font-size: 0.85rem;
   text-align: left;
   cursor: pointer;
 }
-/* įdaras: visiškai apvalus, kaip kremo sluoksnis */
+/* įdaras: plonesnis ir visiškai apvalus, kaip kremo sluoksnis */
 .row.filling {
   border-radius: 999px;
-  padding-block: 0.3rem;
-  margin-inline: 0.6rem;
-  width: calc(100% - 1.2rem);
-  font-size: 0.82rem;
+  padding-block: 0.22rem;
+  margin-inline: 0.5rem;
+  width: calc(100% - 1rem);
+  font-size: 0.8rem;
+}
+/* lėkštė po tortu */
+.plate {
+  display: block;
+  height: 6px;
+  width: 112%;
+  margin-left: -6%;
+  margin-top: 2px;
+  border-radius: 999px;
+  background: var(--line);
 }
 .row:hover {
   border-color: var(--ink-soft);
@@ -132,6 +161,7 @@ const isActive = (kind: 'b' | 'f', index: number) =>
 }
 .kind {
   color: var(--ink-soft);
+  font-size: 0.78rem;
 }
 .val {
   font-weight: 700;
