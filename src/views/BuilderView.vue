@@ -10,7 +10,7 @@ import { site } from '@/config/site'
 import {
   describe,
   estimate,
-  isBento,
+  twoTierBlockedReason,
   PRICE_ON_REQUEST,
   shownEstimate,
   resizeStack,
@@ -27,7 +27,6 @@ order.startCustom()
 const c = order.config
 const router = useRouter()
 
-const bento = computed(() => isBento(c))
 const est = computed(() => order.estimate)
 const shown = computed(() => shownEstimate(est.value))
 const tierCount = computed(() => est.value.tiers.length)
@@ -93,9 +92,10 @@ function setLayers(n: number) {
 /** Aktyvus (šiuo metu renkamas) sluoksnis. */
 const active = ref<ActiveLayer>(null)
 
-// Bento visada vieno aukšto.
-watch(bento, (isB) => {
-  if (isB) c.tiers = 1
+// Bento ir maži stačiakampiai (trumpesnė kraštinė < 20 cm) visada vieno aukšto (D43).
+const twoTierBlocked = computed(() => twoTierBlockedReason(c))
+watch(twoTierBlocked, (reason) => {
+  if (reason) c.tiers = 1
 })
 // Pasikeitus aukštų ar sluoksnių skaičiui, sluoksnių sąrašas prisitaiko (pasirinkimai išlieka).
 watch(
@@ -380,10 +380,8 @@ function clearAll() {
               </OptionTile>
               <OptionTile
                 label="Du aukštai"
-                :note="
-                  bento ? 'bento būna tik vieno aukšto' : 'kiekvienas aukštas su savo skoniais'
-                "
-                :disabled="bento"
+                :note="twoTierBlocked || 'kiekvienas aukštas su savo skoniais'"
+                :disabled="!!twoTierBlocked"
                 :selected="order.done.tiers && c.tiers === 2"
                 @select="setTiers(2)"
               >

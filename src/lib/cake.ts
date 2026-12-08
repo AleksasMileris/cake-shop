@@ -85,6 +85,25 @@ export function isBento(c: Pick<CakeConfig, 'shape' | 'diameter'>) {
   return c.shape === 'round' && size?.fixedPrice !== undefined
 }
 
+/**
+ * Ar galimi du aukštai (D43): Bento – ne; stačiakampis – tik jei trumpesnė kraštinė
+ * ne mažesnė nei `builder.square.minTwoTierSide` (mažiems viršutinis aukštas nesutilptų).
+ */
+export function canHaveTwoTiers(c: Pick<CakeConfig, 'shape' | 'diameter' | 'width' | 'length'>) {
+  if (isBento(c)) return false
+  if (c.shape === 'square') return Math.min(c.width, c.length) >= builder.square.minTwoTierSide
+  return true
+}
+
+/** Kodėl du aukštai negalimi (rodoma po plytele), arba tuščia. */
+export function twoTierBlockedReason(
+  c: Pick<CakeConfig, 'shape' | 'diameter' | 'width' | 'length'>,
+) {
+  if (isBento(c)) return 'bento būna tik vieno aukšto'
+  if (!canHaveTwoTiers(c)) return `tik kai abi kraštinės bent ${builder.square.minTwoTierSide} cm`
+  return ''
+}
+
 /** Vieno aukšto aukštis pagal sluoksnių skaičių. */
 export function tierHeight(layers: number) {
   const p = builder.physics
@@ -95,7 +114,7 @@ export function tierHeight(layers: number) {
 export function tierSizes(c: CakeConfig): TierSize[] {
   const h = tierHeight(c.layers)
   const bottom: TierSize = { shape: c.shape, d: c.diameter, w: c.width, l: c.length, heightCm: h }
-  if (c.tiers === 1 || isBento(c)) return [bottom]
+  if (c.tiers === 1 || !canHaveTwoTiers(c)) return [bottom]
   const s = builder.secondTierShrinkCm
   const top: TierSize = {
     shape: c.shape,

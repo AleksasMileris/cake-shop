@@ -43,6 +43,8 @@ export const builder = {
   square: {
     min: 10,
     max: 50,
+    /** Du aukštai galimi tik jei trumpesnė kraštinė bent tiek cm (D43). Mažesniems – vienas. */
+    minTwoTierSide: 20,
     standard: [
       { w: 10, l: 15 },
       { w: 15, l: 15 },
