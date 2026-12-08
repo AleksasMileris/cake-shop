@@ -4,18 +4,20 @@ import { builder } from '@/config/builder'
 import { estimate, type CakeConfig } from '@/lib/cake'
 
 /**
- * Torto pjūvis iš šono: aukštai, biskvito ir kremo sluoksniai, įdaras.
- * Mastelis tikras (cm), kad būtų matyti dydžių skirtumai. Be animacijų.
+ * Torto pjūvis iš šono: aukštai ir sunumeruoti sluoksniai (1 = apačia).
+ * Nepasirinkti sluoksniai rodomi brūkšniuoti, aktyvus apvestas. Be animacijų.
  */
-const props = defineProps<{ config: CakeConfig }>()
+export type ActiveLayer = { tier: number; kind: 'b' | 'f'; index: number } | null
+
+const props = defineProps<{ config: CakeConfig; active?: ActiveLayer; numbered?: boolean }>()
 
 const W = 300
 const BASE = 196
-const MAX_W = 250
-const MAX_H = 150
+const MAX_W = 230
+const MAX_H = 160
 
-const colorOf = (list: { id: string; color: string }[], id: string, fallback: string) =>
-  list.find((o) => o.id === id)?.color || fallback
+const color = (list: { id: string; color: string }[], id: string) =>
+  list.find((o) => o.id === id)?.color ?? ''
 
 const drawing = computed(() => {
   const c = props.config
@@ -24,38 +26,65 @@ const drawing = computed(() => {
   const widthCm = (t: (typeof e.tiers)[number]) => (t.shape === 'round' ? t.d : t.l)
   const scale = Math.min(MAX_W / widthCm(e.tiers[0]!), MAX_H / e.heightCm, 9)
 
-  const biscuit = colorOf(builder.biscuits, c.biscuit, '#efd6a2')
-  const cream = colorOf(builder.creams, c.cream, '#fbf6ec')
-  const filling = c.filling === 'none' ? '' : colorOf(builder.fillings, c.filling, '')
-
   let base = BASE
-  const tiers = e.tiers.map((t) => {
+  const tiers = e.tiers.map((t, ti) => {
     const w = widthCm(t) * scale
     const h = t.heightCm * scale
     const x = (W - w) / 2
     const y = base - h
-    // sluoksniai iš apačios į viršų
-    const bands: { y: number; h: number; fill: string }[] = []
+    const stack = c.stack[ti] ?? { biscuits: [], fillings: [] }
+    const bands: {
+      y: number
+      h: number
+      fill: string
+      empty: boolean
+      num: number
+      kind: 'b' | 'f'
+      index: number
+    }[] = []
     let cursor = base
+    let num = 0
     for (let i = 0; i < c.layers; i++) {
       const bh = p.biscuitCm * scale
       cursor -= bh
-      bands.push({ y: cursor, h: bh, fill: biscuit })
+      const bId = stack.biscuits[i] ?? ''
+      bands.push({
+        y: cursor,
+        h: bh,
+        fill: color(builder.biscuits, bId),
+        empty: !bId,
+        num: ++num,
+        kind: 'b',
+        index: i,
+      })
       if (i < c.layers - 1) {
-        const ch = p.creamCm * scale
-        cursor -= ch
-        bands.push({ y: cursor, h: ch, fill: cream })
-        if (filling) bands.push({ y: cursor + ch * 0.3, h: ch * 0.4, fill: filling })
+        const fh = p.creamCm * scale
+        cursor -= fh
+        const fId = stack.fillings[i] ?? ''
+        bands.push({
+          y: cursor,
+          h: fh,
+          fill: color(builder.fillings, fId),
+          empty: !fId,
+          num: ++num,
+          kind: 'f',
+          index: i,
+        })
       }
     }
-    bands.push({ y, h: cursor - y, fill: cream }) // aptepimas viršuje
+    const coat = { y, h: cursor - y }
     base = y
-    return { x, y, w, h, rx: t.shape === 'round' ? 7 : 2, bands, label: t }
+    return { x, y, w, h, rx: t.shape === 'round' ? 7 : 2, bands, coat, ti }
   })
 
-  const bottom = tiers[0]!
-  return { tiers, e, bottom, top: tiers[tiers.length - 1]! }
+  return { tiers, e, bottom: tiers[0]! }
 })
+
+const isActive = (ti: number, kind: 'b' | 'f', index: number) =>
+  !!props.active &&
+  props.active.tier === ti &&
+  props.active.kind === kind &&
+  props.active.index === index
 
 const sizeLabel = computed(() => {
   const t = drawing.value.e.tiers[0]!
@@ -68,10 +97,20 @@ const sizeLabel = computed(() => {
     <svg
       :viewBox="`0 0 ${W} 230`"
       role="img"
-      :aria-label="`Torto pjūvis: ${drawing.e.tiers.length} aukštas(-ai), ${config.layers} sluoksniai`"
+      :aria-label="`Torto pjūvis: ${drawing.e.tiers.length} aukštas(-ai), po ${config.layers} biskvito sluoksnius`"
     >
       <defs>
-        <clipPath v-for="(t, i) in drawing.tiers" :id="`tier-${i}`" :key="i">
+        <pattern
+          id="empty-layer"
+          width="6"
+          height="6"
+          patternUnits="userSpaceOnUse"
+          patternTransform="rotate(45)"
+        >
+          <rect width="6" height="6" class="empty-bg" />
+          <rect width="1.5" height="6" class="empty-line" />
+        </pattern>
+        <clipPath v-for="t in drawing.tiers" :id="`tier-${t.ti}`" :key="t.ti">
           <rect :x="t.x" :y="t.y" :width="t.w" :height="t.h" :rx="t.rx" />
         </clipPath>
       </defs>
@@ -85,19 +124,47 @@ const sizeLabel = computed(() => {
         class="plate"
       />
 
-      <g v-for="(t, i) in drawing.tiers" :key="i">
-        <g :clip-path="`url(#tier-${i})`">
+      <g v-for="t in drawing.tiers" :key="t.ti">
+        <g :clip-path="`url(#tier-${t.ti})`">
+          <rect :x="t.x" :y="t.coat.y" :width="t.w" :height="t.coat.h + 0.5" class="coat" />
           <rect
-            v-for="(b, j) in t.bands"
-            :key="j"
+            v-for="b in t.bands"
+            :key="`${b.kind}${b.index}`"
             :x="t.x"
             :y="b.y"
             :width="t.w"
             :height="b.h + 0.5"
-            :fill="b.fill"
+            :fill="b.empty ? 'url(#empty-layer)' : b.fill"
           />
         </g>
         <rect :x="t.x" :y="t.y" :width="t.w" :height="t.h" :rx="t.rx" class="outline" />
+
+        <!-- aktyvus sluoksnis -->
+        <template v-for="b in t.bands" :key="`hl${b.kind}${b.index}`">
+          <rect
+            v-if="isActive(t.ti, b.kind, b.index)"
+            :x="t.x - 3"
+            :y="b.y - 1.5"
+            :width="t.w + 6"
+            :height="b.h + 3"
+            rx="3"
+            class="active"
+          />
+        </template>
+
+        <!-- numeriai -->
+        <template v-if="numbered">
+          <text
+            v-for="b in t.bands"
+            :key="`n${b.kind}${b.index}`"
+            :x="t.x - 6"
+            :y="b.y + b.h / 2 + 3"
+            class="num"
+            :class="{ on: isActive(t.ti, b.kind, b.index) }"
+          >
+            {{ b.num }}
+          </text>
+        </template>
       </g>
 
       <!-- matmenys -->
@@ -106,7 +173,7 @@ const sizeLabel = computed(() => {
         {{ drawing.e.heightCm.toFixed(0) }} cm
       </text>
     </svg>
-    <figcaption>Pjūvis iš šono, apytikslis mastelis</figcaption>
+    <figcaption>Pjūvis iš šono · 1 = apatinis sluoksnis</figcaption>
   </figure>
 </template>
 
@@ -124,11 +191,36 @@ svg {
 .plate {
   fill: var(--line);
 }
+.coat {
+  fill: #fbf6ec;
+}
+.empty-bg {
+  fill: var(--bone);
+}
+.empty-line {
+  fill: var(--line);
+}
 .outline {
   fill: none;
   stroke: var(--ink);
   stroke-opacity: 0.35;
   stroke-width: 1;
+}
+.active {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 2;
+}
+.num {
+  font-family: var(--font-body);
+  font-size: 8.5px;
+  font-weight: 700;
+  fill: var(--ink-soft);
+  text-anchor: end;
+}
+.num.on {
+  fill: var(--accent);
+  font-size: 10px;
 }
 .dim {
   font-family: var(--font-body);

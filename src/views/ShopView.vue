@@ -4,8 +4,8 @@ import PhotoTile from '@/components/PhotoTile.vue'
 import CakeIcon from '@/components/CakeIcon.vue'
 import { readyCakes } from '@/config/builder'
 import { site } from '@/config/site'
-import { estimate, formatKg, formatPrice } from '@/lib/cake'
-import { defaultConfig, useOrderStore } from '@/stores/order'
+import { configFromReady, estimate, formatKg, formatPrice } from '@/lib/cake'
+import { useOrderStore } from '@/stores/order'
 
 /*
  * „Užsakyti“: du keliai. Paruoštas tortas iš sąrašo arba savo tortas konstruktoriuje.
@@ -14,10 +14,10 @@ const order = useOrderStore()
 const router = useRouter()
 
 const cards = readyCakes.map((cake) => {
-  const e = estimate({ ...defaultConfig(), ...cake.config })
+  const e = estimate(configFromReady(cake))
   const size = e.isBento
     ? 'Bento, 12 cm'
-    : `${cake.config.diameter} cm${cake.config.tiers === 2 ? ', 2 aukštai' : ''}`
+    : `${cake.diameter} cm${cake.tiers === 2 ? ', 2 aukštai' : ''}`
   return { cake, size, kg: formatKg(e.kg), price: formatPrice(e.priceMin, e.priceMax) }
 })
 

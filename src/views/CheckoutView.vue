@@ -5,7 +5,7 @@ import CakePreview from '@/components/CakePreview.vue'
 import PhotoTile from '@/components/PhotoTile.vue'
 import { builder } from '@/config/builder'
 import { site } from '@/config/site'
-import { describe, formatKg, formatPrice } from '@/lib/cake'
+import { describe, formatKg, formatPrice, formatServings } from '@/lib/cake'
 import { useOrderStore } from '@/stores/order'
 
 /*
@@ -32,7 +32,7 @@ const message = computed(() => {
   if (ready.value) lines.push(`Tortas: ${ready.value.name}`)
   for (const [k, v] of rows.value) lines.push(`${k}: ${v}`)
   lines.push(
-    `Apytikslis svoris: ${formatKg(est.value.kg)} (~${est.value.servings} porc.)`,
+    `Apytikslis svoris: ${formatKg(est.value.kg)} (${formatServings(est.value.servings)})`,
     `Apytikslė kaina: ${formatPrice(est.value.priceMin, est.value.priceMax)}`,
     '',
     `Data: ${order.date}`,
@@ -88,7 +88,7 @@ const box = ref<HTMLTextAreaElement | null>(null)
             </div>
           </dl>
           <div class="totals">
-            <span>{{ formatKg(est.kg) }} · ~{{ est.servings }} porc.</span>
+            <span>{{ formatKg(est.kg) }} · {{ formatServings(est.servings) }}</span>
             <strong>{{ formatPrice(est.priceMin, est.priceMax) }}</strong>
           </div>
           <p class="note">{{ site.ordering.payment }}</p>

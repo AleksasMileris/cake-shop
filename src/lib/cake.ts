@@ -1,4 +1,10 @@
-import { builder, type Shape } from '@/config/builder'
+import { builder, type ReadyCake, type Shape } from '@/config/builder'
+
+/**
+ * Vieno aukšto sluoksniai iš apačios į viršų.
+ * `biscuits[i]` – i-tasis biskvitas, `fillings[i]` – įdaras virš jo. '' = dar nepasirinkta.
+ */
+export type TierStack = { biscuits: string[]; fillings: string[] }
 
 /** Visa torto sudėtis, kurią renkasi klientas. */
 export type CakeConfig = {
@@ -9,11 +15,10 @@ export type CakeConfig = {
   width: number
   length: number
   tiers: 1 | 2
-  /** Biskvito sluoksnių skaičius; kremo sluoksnių yra vienu mažiau. */
+  /** Biskvito sluoksnių skaičius viename aukšte; įdaro sluoksnių vienu mažiau. */
   layers: number
-  biscuit: string
-  cream: string
-  filling: string
+  /** Aukštų sluoksniai: [0] apatinis, [1] viršutinis. */
+  stack: TierStack[]
   decoration: string
   inscription: string
 }
@@ -24,13 +29,55 @@ export type Estimate = {
   tiers: TierSize[]
   heightCm: number
   kg: number
-  servings: number
+  /** Asmenų skaičius: [didesnės porcijos (200 g), mažesnės porcijos (150 g)]. */
+  servings: [number, number]
   priceMin: number
   priceMax: number
   isBento: boolean
 }
 
 const round1 = (n: number) => Math.round(n * 10) / 10
+
+/** Tuščias (arba vienodai užpildytas) aukštas su nurodytu sluoksnių skaičiumi. */
+export function makeTier(layers: number, biscuit = '', filling = ''): TierStack {
+  return {
+    biscuits: Array.from({ length: layers }, () => biscuit),
+    fillings: Array.from({ length: layers - 1 }, () => filling),
+  }
+}
+
+/** Pritaiko sluoksnių ir aukštų skaičių, išsaugodamas jau pasirinktus skonius. */
+export function resizeStack(stack: TierStack[], tiers: number, layers: number): TierStack[] {
+  return Array.from({ length: tiers }, (_, t) => {
+    const old = stack[t] ?? makeTier(layers)
+    return {
+      biscuits: Array.from({ length: layers }, (_, i) => old.biscuits[i] ?? ''),
+      fillings: Array.from({ length: layers - 1 }, (_, i) => old.fillings[i] ?? ''),
+    }
+  })
+}
+
+/** Paruošto torto sudėtis kaip konstruktoriaus konfigūracija. */
+export function configFromReady(cake: ReadyCake): CakeConfig {
+  return {
+    shape: cake.shape,
+    diameter: cake.diameter,
+    width: 20,
+    length: 30,
+    tiers: cake.tiers,
+    layers: cake.layers,
+    stack: Array.from({ length: cake.tiers }, () =>
+      makeTier(cake.layers, cake.biscuit, cake.filling),
+    ),
+    decoration: cake.decoration,
+    inscription: '',
+  }
+}
+
+/** Ar visi sluoksniai visuose aukštuose pasirinkti. */
+export function stackComplete(c: CakeConfig) {
+  return c.stack.every((t) => t.biscuits.every(Boolean) && t.fillings.every(Boolean))
+}
 
 /** Bento: mažiausias apvalus dydis su fiksuota kaina. */
 export function isBento(c: Pick<CakeConfig, 'shape' | 'diameter'>) {
@@ -78,7 +125,10 @@ export function estimate(c: CakeConfig): Estimate {
     tiers,
     heightCm: round1(tiers.reduce((s, t) => s + t.heightCm, 0)),
     kg,
-    servings: Math.max(1, Math.round(grams / p.gramsPerServing)),
+    servings: [
+      Math.max(1, Math.round(grams / builder.servingGrams.max)),
+      Math.max(1, Math.round(grams / builder.servingGrams.min)),
+    ],
     priceMin: base + deco[0],
     priceMax: base + deco[1],
     isBento: bento,
@@ -86,11 +136,19 @@ export function estimate(c: CakeConfig): Estimate {
 }
 
 export const formatKg = (kg: number) => `${kg.toFixed(1).replace('.', ',')} kg`
+export const formatServings = ([a, b]: [number, number]) =>
+  a === b ? `~${a} asm.` : `${a}–${b} asm.`
 export const formatPrice = (min: number, max: number) =>
   min === max ? `${min} €` : `${min}–${max} €`
 
-const label = (list: { id: string; label: string }[], id: string) =>
-  list.find((o) => o.id === id)?.label ?? id
+export const biscuitLabel = (id: string) => builder.biscuits.find((o) => o.id === id)?.label ?? '—'
+export const fillingLabel = (id: string) => builder.fillings.find((o) => o.id === id)?.label ?? '—'
+
+/** Sąrašas be pasikartojimų: „Vanilinis“ arba „Vanilinis / Šokoladinis / Vanilinis“ (iš apačios). */
+function layerList(ids: string[], label: (id: string) => string) {
+  const unique = new Set(ids)
+  return unique.size === 1 ? label(ids[0]!) : ids.map(label).join(' / ')
+}
 
 /** Torto aprašymas eilutėmis: santraukai ir žinutei savininkei. */
 export function describe(c: CakeConfig): [string, string][] {
@@ -103,17 +161,29 @@ export function describe(c: CakeConfig): [string, string][] {
       : `Stačiakampis, ${c.width} × ${c.length} cm`
   const rows: [string, string][] = [
     ['Forma ir dydis', size],
-    ['Aukštai', e.tiers.length === 2 ? `2 (viršutinis ${describeTop(e.tiers[1]!)})` : '1'],
-    ['Sluoksniai', `${c.layers} biskvito, ${c.layers - 1} kremo`],
-    ['Biskvitas', label(builder.biscuits, c.biscuit)],
-    ['Kremas', label(builder.creams, c.cream)],
-    ['Įdaras', label(builder.fillings, c.filling)],
-    ['Papuošimas', label(builder.decorations, c.decoration)],
+    ['Aukštai', e.tiers.length === 2 ? `2 (viršutinis ${sizeText(e.tiers[1]!)})` : '1'],
+    [
+      'Sluoksniai',
+      `${c.layers} biskvito, ${c.layers - 1} įdaro${e.tiers.length === 2 ? ' kiekviename aukšte' : ''}`,
+    ],
   ]
+  const names = e.tiers.length === 2 ? ['Apatinis', 'Viršutinis'] : ['']
+  c.stack.slice(0, e.tiers.length).forEach((t, i) => {
+    const prefix = names[i] ? `${names[i]}: ` : ''
+    rows.push([
+      `${prefix}biskvitai`.replace(/^./, (s) => s.toUpperCase()),
+      layerList(t.biscuits, biscuitLabel),
+    ])
+    rows.push([
+      `${prefix}įdarai`.replace(/^./, (s) => s.toUpperCase()),
+      layerList(t.fillings, fillingLabel),
+    ])
+  })
+  rows.push(['Papuošimas', builder.decorations.find((d) => d.id === c.decoration)?.label ?? '—'])
   if (c.inscription.trim()) rows.push(['Užrašas', `„${c.inscription.trim()}“`])
   return rows
 }
 
-function describeTop(t: TierSize) {
+function sizeText(t: TierSize) {
   return t.shape === 'round' ? `${t.d} cm` : `${t.w} × ${t.l} cm`
 }
