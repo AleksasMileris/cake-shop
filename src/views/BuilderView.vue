@@ -301,7 +301,7 @@ function clearAll() {
                 </OptionTile>
               </div>
               <div v-else class="square">
-                <div class="tiles four" role="radiogroup" aria-label="Dydis">
+                <div class="tiles three" role="radiogroup" aria-label="Dydis">
                   <OptionTile
                     v-for="s in builder.square.standard"
                     :key="`${s.w}x${s.l}`"

@@ -28,14 +28,16 @@ export const builder = {
    * ⚠ standartiniai dydžiai PAVYZDINIAI – patikslinti su savininke.
    */
   square: {
-    min: 15,
+    min: 10,
     max: 50,
     standard: [
+      { w: 10, l: 15 },
+      { w: 15, l: 15 },
       { w: 20, l: 30 },
       { w: 25, l: 35 },
       { w: 30, l: 40 },
     ],
-    presets: [15, 20, 25, 30, 35, 40, 45, 50],
+    presets: [10, 15, 20, 25, 30, 35, 40, 45, 50],
   },
 
   /** Biskvito sluoksnių skaičius viename aukšte. Įdaro sluoksnių visada vienu mažiau. */
