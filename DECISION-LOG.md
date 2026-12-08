@@ -57,12 +57,12 @@ Details live in `DECISIONS.md` (business, product) and `DESIGN.md` (visual rules
 | D28 | 2026-12-08 | Sizes: Bento 12 cm, 16, 18 cm; rectangle width × length via 15–50 quick buttons + typed value, **no number spinners**. | A | replaced by D41 |
 | D29 | 2026-12-08 | **Each layer and each tier can have its own flavor**; the first pick fills empty layers; the top tier can copy the bottom. | A | active |
 | D30 | 2026-12-08 | Flat side-view cake drawing with numbered layers; **3D is overkill**. | A | active |
-| D31 | 2026-12-08 | Servings shown as a range at **150–200 g per person**. | A | active |
+| D31 | 2026-12-08 | Servings shown as a range at **150–200 g per person**, labelled as a recommendation on its own line. | A | active |
 | D32 | 2026-12-08 | Layer rows: biscuit squarer, filling fully rounded. Picker keeps a fixed height (no jumping). | A | active |
 | D33 | 2026-12-08 | **Phone first**; on phones two tiers are shown one at a time with a switch. | A | active |
 | D34 | 2026-12-08 | Choices are saved in the browser; "Išvalyti pasirinkimus" with second-tap confirmation. | A | active |
 | D35 | 2026-12-08 | No backend or payments yet: the order becomes a message the customer sends. | C | active |
-| D41 | 2026-12-08 | Rectangle: **standard sizes first** (20×30, 25×35, 30×40 ⚠ examples, with servings) plus a **"Kitas dydis"** tile that opens the custom width × length picker (up to 50 cm). No contact form for sizes. Round sizes unchanged. | A | active |
+| D41 | 2026-12-08 | Rectangle: **standard sizes first** (20×30, 25×35, 30×40 ⚠ examples, with servings) plus a **"Kitas dydis"** tile that opens the custom width × length picker (up to 50 cm). No contact form for sizes. A slider was considered; **buttons kept** (exact cm in one tap, easier on phones). Round sizes unchanged. | A | active |
 
 ## Product & process
 

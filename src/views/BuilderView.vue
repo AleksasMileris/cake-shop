@@ -632,7 +632,11 @@ function clearAll() {
           </div>
           <p class="price-note">
             {{ est.isBento ? 'Bento kaina fiksuota.' : `Skaičiuojama ${builder.pricePerKg} €/kg.` }}
-            Porcija 150–200 g asmeniui. Galutinę kainą patvirtinsime susisiekę.
+            Galutinę kainą patvirtinsime susisiekę.
+          </p>
+          <p class="price-note">
+            Rekomenduojama porcija: {{ builder.servingGrams.min }}–{{ builder.servingGrams.max }} g
+            vienam asmeniui.
           </p>
           <button type="button" class="btn btn-primary next" :disabled="!ready" @click="next">
             Toliau: data ir kontaktai
