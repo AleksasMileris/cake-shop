@@ -45,7 +45,7 @@ function onBlur() {
 </script>
 
 <template>
-  <div class="picker">
+  <div class="size-picker">
     <span :id="`${id}-label`" class="label">{{ label }}</span>
     <div class="chips" role="radiogroup" :aria-labelledby="`${id}-label`">
       <button
@@ -79,7 +79,7 @@ function onBlur() {
 </template>
 
 <style scoped>
-.picker {
+.size-picker {
   display: grid;
   gap: 0.4rem;
 }

@@ -32,6 +32,8 @@ export type Step = (typeof STEPS)[number]
 const freshDone = () => ({
   shape: false,
   sizeRound: false,
+  /** Stačiakampis: pasirinktas „Kitas dydis“ (rodomas plotis × ilgis rinkiklis). */
+  sizeCustom: false,
   sizeW: false,
   sizeL: false,
   tiers: false,

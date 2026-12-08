@@ -22,8 +22,21 @@ export const builder = {
     { d: 18, label: '18 cm', note: 'apie 10–13 asmenų' },
   ] as { d: number; label: string; note: string; fixedPrice?: number }[],
 
-  /** Stačiakampis: plotis ir ilgis renkami iš greitų mygtukų arba įrašomi. ⚠ ribos patikslinti */
-  square: { min: 15, max: 50, presets: [15, 20, 25, 30, 35, 40, 45, 50] },
+  /**
+   * Stačiakampis: pirmiausia standartiniai dydžiai, po jais „Kitas dydis“
+   * (plotis ir ilgis iš greitų mygtukų arba įrašomi, iki 50 cm).
+   * ⚠ standartiniai dydžiai PAVYZDINIAI – patikslinti su savininke.
+   */
+  square: {
+    min: 15,
+    max: 50,
+    standard: [
+      { w: 20, l: 30 },
+      { w: 25, l: 35 },
+      { w: 30, l: 40 },
+    ],
+    presets: [15, 20, 25, 30, 35, 40, 45, 50],
+  },
 
   /** Biskvito sluoksnių skaičius viename aukšte. Įdaro sluoksnių visada vienu mažiau. */
   layerOptions: [3, 4],

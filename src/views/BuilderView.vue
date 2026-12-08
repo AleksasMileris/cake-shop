@@ -9,6 +9,7 @@ import { builder } from '@/config/builder'
 import { site } from '@/config/site'
 import {
   describe,
+  estimate,
   formatKg,
   formatPrice,
   formatServings,
@@ -38,12 +39,43 @@ const done = (s: Step) => order.stepDone(s)
 function setShape(shape: 'round' | 'square') {
   if (c.shape !== shape) {
     order.done.sizeRound = false
+    order.done.sizeCustom = false
     order.done.sizeW = false
     order.done.sizeL = false
   }
   c.shape = shape
   order.done.shape = true
   if (shape === 'round' && !builder.roundSizes.some((s) => s.d === c.diameter)) c.diameter = 16
+}
+
+/* Stačiakampis: standartiniai dydžiai arba „Kitas dydis“. */
+function setStandardSquare(w: number, l: number) {
+  c.width = w
+  c.length = l
+  order.done.sizeCustom = false
+  order.done.sizeW = true
+  order.done.sizeL = true
+}
+function isStandardSquare(w: number, l: number) {
+  return !order.done.sizeCustom && order.done.sizeW && c.width === w && c.length === l
+}
+function chooseCustomSquare() {
+  if (order.done.sizeCustom) return
+  order.done.sizeCustom = true
+  order.done.sizeW = false
+  order.done.sizeL = false
+}
+/** Kiek asmenų pamaitins standartinis stačiakampis (pagal standartinius 4 sluoksnius). */
+function squareNote(w: number, l: number) {
+  const e = estimate({
+    ...c,
+    shape: 'square',
+    width: w,
+    length: l,
+    tiers: 1,
+    layers: builder.defaultLayers,
+  })
+  return `apie ${e.servings[0]}–${e.servings[1]} asm.`
 }
 function setDiameter(d: number) {
   c.diameter = d
@@ -228,7 +260,6 @@ function clearAll() {
               </OptionTile>
               <OptionTile
                 label="Stačiakampis"
-                note="matmenys pagal jūsų norą"
                 :selected="order.done.shape && c.shape === 'square'"
                 @select="setShape('square')"
               >
@@ -270,27 +301,59 @@ function clearAll() {
                 </OptionTile>
               </div>
               <div v-else class="square">
-                <SizePicker
-                  id="sq-w"
-                  v-model="c.width"
-                  label="Plotis, cm"
-                  :presets="builder.square.presets"
-                  :min="builder.square.min"
-                  :max="builder.square.max"
-                  :touched="order.done.sizeW"
-                  @pick="order.done.sizeW = true"
-                />
-                <SizePicker
-                  id="sq-l"
-                  v-model="c.length"
-                  label="Ilgis, cm"
-                  :presets="builder.square.presets"
-                  :min="builder.square.min"
-                  :max="builder.square.max"
-                  :touched="order.done.sizeL"
-                  @pick="order.done.sizeL = true"
-                />
-                <p class="hint">Nuo {{ builder.square.min }} iki {{ builder.square.max }} cm.</p>
+                <div class="tiles four" role="radiogroup" aria-label="Dydis">
+                  <OptionTile
+                    v-for="s in builder.square.standard"
+                    :key="`${s.w}x${s.l}`"
+                    :label="`${s.w} × ${s.l} cm`"
+                    :note="squareNote(s.w, s.l)"
+                    :selected="isStandardSquare(s.w, s.l)"
+                    @select="setStandardSquare(s.w, s.l)"
+                  >
+                    <svg viewBox="0 0 40 40" class="icon">
+                      <rect
+                        :x="20 - s.l * 0.4"
+                        :y="20 - s.w * 0.4"
+                        :width="s.l * 0.8"
+                        :height="s.w * 0.8"
+                        rx="2"
+                      />
+                    </svg>
+                  </OptionTile>
+                  <OptionTile
+                    label="Kitas dydis"
+                    :note="`iki ${builder.square.max} cm`"
+                    :selected="order.done.sizeCustom"
+                    @select="chooseCustomSquare"
+                  >
+                    <svg viewBox="0 0 40 40" class="icon dashed">
+                      <rect x="6" y="9" width="28" height="22" rx="2" />
+                    </svg>
+                  </OptionTile>
+                </div>
+                <div v-if="order.done.sizeCustom" class="custom-size">
+                  <SizePicker
+                    id="sq-w"
+                    v-model="c.width"
+                    label="Plotis, cm"
+                    :presets="builder.square.presets"
+                    :min="builder.square.min"
+                    :max="builder.square.max"
+                    :touched="order.done.sizeW"
+                    @pick="order.done.sizeW = true"
+                  />
+                  <SizePicker
+                    id="sq-l"
+                    v-model="c.length"
+                    label="Ilgis, cm"
+                    :presets="builder.square.presets"
+                    :min="builder.square.min"
+                    :max="builder.square.max"
+                    :touched="order.done.sizeL"
+                    @pick="order.done.sizeL = true"
+                  />
+                  <p class="hint">Nuo {{ builder.square.min }} iki {{ builder.square.max }} cm.</p>
+                </div>
               </div>
             </template>
           </li>
@@ -711,6 +774,18 @@ function clearAll() {
   display: grid;
   gap: 1rem;
 }
+.tiles.four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.custom-size {
+  display: grid;
+  gap: 1rem;
+  padding-top: 0.25rem;
+}
+.icon.dashed rect {
+  stroke-dasharray: 3 2.5;
+  fill: none;
+}
 
 /* Skoniai */
 .tiers-grid {
@@ -1017,7 +1092,8 @@ input:focus {
   }
 }
 @media (max-width: 560px) {
-  .tiles.three {
+  .tiles.three,
+  .tiles.four {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .step {
