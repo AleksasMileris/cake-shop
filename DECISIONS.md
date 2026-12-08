@@ -29,6 +29,7 @@ Still missing: the actual phone number, email, Facebook link and pickup address 
 ## Design
 
 - Colors: **"Espresso"**, chosen by the owner (Dec 2026) from three options (A berry red, B gold, C espresso; comparison image `../spalvu-variantai.png`). Ivory/bone base, near-black brown accent (`--accent: #2b211c`) for buttons, prices and the badge, gold for details and the cake icing.
+- **Fonts: keep Cormorant Garamond + Nunito Sans** (Dec 2026). Shortlist if a change is ever needed: **Marcellus + Mulish** and **Fraunces + Manrope** (from the six pairs in https://claude.ai/artifact/K7eC724WdXWb9Ji5eHoUXt). Fonts are set via `--font-display` / `--font-body` in `main.css` plus the Google Fonts link in `index.html`.
 - All colors live as tokens at the top of `src/assets/main.css` with neutral names (`--accent`, `--soft`, `--icing`, `--gold`…). A future palette change is a one-file edit.
 - **Rounded corners are wanted.** What is not wanted is the Bootstrap look. **No UI libraries**: all CSS is hand-written.
 - **No decorative motion**: no burger→X morphing, no sliding panels, no wiggling icons.
