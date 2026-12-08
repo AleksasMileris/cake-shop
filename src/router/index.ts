@@ -20,10 +20,20 @@ const router = createRouter({
       component: () => import('../views/BusinessView.vue'),
     },
     {
-      // Vieta būsimai parduotuvei / tortų konstruktoriui.
+      // Užsakymas: paruošti tortai arba konstruktorius.
       path: '/parduotuve',
       name: 'shop',
       component: () => import('../views/ShopView.vue'),
+    },
+    {
+      path: '/parduotuve/kurti',
+      name: 'builder',
+      component: () => import('../views/BuilderView.vue'),
+    },
+    {
+      path: '/parduotuve/uzsakymas',
+      name: 'checkout',
+      component: () => import('../views/CheckoutView.vue'),
     },
     { path: '/:pathMatch(.*)*', redirect: '/' },
   ],

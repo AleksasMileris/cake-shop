@@ -1,12 +1,31 @@
 <script setup lang="ts">
-import { site } from '@/config/site'
+import { RouterLink, useRouter } from 'vue-router'
+import PhotoTile from '@/components/PhotoTile.vue'
 import CakeIcon from '@/components/CakeIcon.vue'
+import { readyCakes } from '@/config/builder'
+import { site } from '@/config/site'
+import { estimate, formatKg, formatPrice } from '@/lib/cake'
+import { defaultConfig, useOrderStore } from '@/stores/order'
 
 /*
- * Užsakymo puslapis. Vienintelis „Užsakyti“ mygtukas veda čia.
- * Kai bus tortų konstruktorius, jis atsiras šio puslapio viršuje.
+ * „Užsakyti“: du keliai. Paruoštas tortas iš sąrašo arba savo tortas konstruktoriuje.
  */
-const c = site.contact
+const order = useOrderStore()
+const router = useRouter()
+
+const cards = readyCakes.map((cake) => {
+  const e = estimate({ ...defaultConfig(), ...cake.config })
+  const size = e.isBento
+    ? 'Bento, 12 cm'
+    : `${cake.config.diameter} cm${cake.config.tiers === 2 ? ', 2 aukštai' : ''}`
+  return { cake, size, kg: formatKg(e.kg), price: formatPrice(e.priceMin, e.priceMax) }
+})
+
+function orderReady(id: string) {
+  order.chooseReady(id)
+  router.push('/parduotuve/uzsakymas')
+}
+
 const o = site.ordering
 </script>
 
@@ -15,55 +34,56 @@ const o = site.ordering
     <div class="container">
       <span class="eyebrow">Užsakymas</span>
       <h1 class="title">Užsakyti tortą</h1>
-      <p class="lead">
-        Parašykite mums datą, progą, svečių skaičių ir norimą tortą ar desertą. Atsakysime ir
-        suderinsime detales.
-      </p>
+      <p class="lead">Išsirinkite vieną iš mūsų tortų arba susikurkite savo.</p>
 
-      <div class="ways">
-        <div class="way-main">
-          <h2>Greičiausiai: Instagram žinute</h2>
-          <a
-            v-if="c.instagram"
-            :href="c.instagram"
-            target="_blank"
-            rel="noopener"
-            class="btn btn-primary"
-            >Rašyti {{ c.instagramHandle }}</a
+      <div class="paths">
+        <a href="#paruosti" class="path">
+          <span class="path-label">Mūsų tortai</span>
+          <span class="path-sub">Pasirinkite paruoštą tortą ir užsakykite vienu paspaudimu</span>
+        </a>
+        <RouterLink to="/parduotuve/kurti" class="path path-custom">
+          <CakeIcon class="path-cake" />
+          <span class="path-label">Susikurkite savo</span>
+          <span class="path-sub"
+            >Forma, dydis, aukštai, sluoksniai ir skoniai. Kainą matysite iš karto</span
           >
-          <div class="others">
-            <a v-if="c.phone" :href="`tel:${c.phone.replace(/\s/g, '')}`">{{ c.phone }}</a>
-            <a v-if="c.email" :href="`mailto:${c.email}`">{{ c.email }}</a>
-          </div>
-        </div>
-
-        <dl class="terms">
-          <div>
-            <dt>Terminas</dt>
-            <dd>Prieš {{ o.leadDays }} d. Skubu? Parašykite tiesiogiai.</dd>
-          </div>
-          <div>
-            <dt>Atsiėmimas</dt>
-            <dd>{{ o.pickup }}. {{ o.delivery }}.</dd>
-          </div>
-          <div>
-            <dt>Mokėjimas</dt>
-            <dd>{{ o.payment }}</dd>
-          </div>
-        </dl>
+        </RouterLink>
       </div>
 
-      <div class="soon">
-        <CakeIcon class="soon-cake" />
+      <h2 id="paruosti" class="section-title sub">Mūsų tortai</h2>
+      <div class="ready-grid">
+        <article v-for="(x, i) in cards" :key="x.cake.id" class="ready">
+          <div class="ready-photo">
+            <PhotoTile :src="x.cake.image" :alt="x.cake.name" :index="i" />
+          </div>
+          <div class="ready-body">
+            <h3>{{ x.cake.name }}</h3>
+            <p class="desc">{{ x.cake.desc }}</p>
+            <p class="meta">{{ x.size }} · {{ x.kg }}</p>
+            <div class="ready-foot">
+              <span class="price">{{ x.price }}</span>
+              <button type="button" class="btn btn-primary" @click="orderReady(x.cake.id)">
+                Užsakyti
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <dl class="terms">
         <div>
-          <h2>Netrukus: susikurkite tortą patys</h2>
-          <p>
-            Čia atsiras tortų konstruktorius: pasirinksite dydį, biskvitą, kremą ir bazinį
-            papuošimą, matysite kainą iš karto ir išsirinksite datą. Norite išskirtinio dizaino?
-            Parašykite ar paskambinkite ir atsiųskite savo idėją.
-          </p>
+          <dt>Terminas</dt>
+          <dd>Prieš {{ o.leadDays }} d. Skubu? Parašykite tiesiogiai.</dd>
         </div>
-      </div>
+        <div>
+          <dt>Atsiėmimas</dt>
+          <dd>{{ o.pickup }}. {{ o.delivery }}.</dd>
+        </div>
+        <div>
+          <dt>Mokėjimas</dt>
+          <dd>{{ o.payment }}</dd>
+        </div>
+      </dl>
     </div>
   </section>
 </template>
@@ -71,51 +91,120 @@ const o = site.ordering
 <style scoped>
 .title {
   font-size: clamp(2.6rem, 6vw, 4.2rem);
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem;
 }
-.ways {
+.paths {
   display: grid;
-  grid-template-columns: 1fr 1.2fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
-  margin-top: 2.5rem;
+  margin-top: 2rem;
 }
-.way-main {
-  background: var(--bone-light);
+.path {
+  display: grid;
+  align-content: end;
+  gap: 0.35rem;
+  min-height: 170px;
+  padding: 1.6rem;
   border-radius: var(--radius);
-  padding: 1.8rem;
-  display: grid;
-  gap: 1rem;
-  align-content: start;
-  justify-items: start;
-}
-.way-main h2 {
-  font-size: 1.6rem;
-}
-.others {
-  display: grid;
-  gap: 0.25rem;
-  font-weight: 600;
-}
-.others a {
+  background: var(--bone-light);
+  border: 1.5px solid var(--line);
   text-decoration: none;
 }
-.others a:hover {
-  color: var(--accent);
+.path:hover {
+  border-color: var(--ink);
 }
-.terms {
+.path-custom {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+.path-custom:hover {
+  background: var(--accent-hover);
+}
+.path-cake {
+  width: 48px;
+  height: 48px;
+  color: var(--accent-ink);
+}
+.path-label {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+.path-sub {
+  font-size: 0.92rem;
+  opacity: 0.85;
+}
+.sub {
+  margin-top: 3.5rem;
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  scroll-margin-top: calc(var(--header-h) + 16px);
+}
+.ready-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.ready {
   background: var(--bone-light);
   border-radius: var(--radius);
-  padding: 0.6rem 1.8rem;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+.ready-photo {
+  aspect-ratio: 4 / 3;
+}
+.ready-photo :deep(.tile) {
+  height: 100%;
+  aspect-ratio: auto;
+  border-radius: 0;
+}
+.ready-body {
+  padding: 1.1rem 1.2rem 1.2rem;
+  display: grid;
+  gap: 0.35rem;
+  align-content: start;
+}
+.ready h3 {
+  font-size: 1.45rem;
+}
+.desc {
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+.meta {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+.ready-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+.price {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+.ready-foot .btn {
+  padding: 0.6rem 1rem;
+}
+.terms {
+  margin-top: 3rem;
+  border-top: 1px solid var(--line);
 }
 .terms > div {
   display: grid;
-  grid-template-columns: 8rem 1fr;
+  grid-template-columns: 9rem 1fr;
   gap: 1rem;
   padding: 0.9rem 0;
   border-bottom: 1px solid var(--line);
-}
-.terms > div:last-child {
-  border-bottom: 0;
 }
 dt {
   font-size: 0.72rem;
@@ -129,40 +218,19 @@ dd {
   margin: 0;
   color: var(--ink-soft);
 }
-.soon {
-  margin-top: 1rem;
-  display: flex;
-  gap: 1.25rem;
-  align-items: center;
-  border: 1.5px dashed var(--icing);
-  border-radius: var(--radius);
-  padding: 1.5rem 1.8rem;
-  color: var(--accent);
+@media (max-width: 1000px) {
+  .ready-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
-.soon-cake {
-  width: 48px;
-  height: 48px;
-  flex: none;
-}
-.soon h2 {
-  font-size: 1.5rem;
-  color: var(--ink);
-}
-.soon p {
-  color: var(--ink-soft);
-  max-width: 62ch;
-}
-@media (max-width: 820px) {
-  .ways {
+@media (max-width: 640px) {
+  .paths,
+  .ready-grid {
     grid-template-columns: 1fr;
   }
   .terms > div {
     grid-template-columns: 1fr;
     gap: 0.15rem;
-  }
-  .soon {
-    flex-direction: column;
-    align-items: flex-start;
   }
 }
 </style>
