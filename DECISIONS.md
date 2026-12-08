@@ -1,6 +1,7 @@
 # Decisions & lessons learned
 
 Record of what was decided for the cake-shop site and why, so the same questions are not asked again.
+The numbered index of all decisions (with replaced ones) is in **`DECISION-LOG.md`**; this file holds the details.
 Last updated: 2026-11-25 (owner's round-2 answers added).
 
 ## The business (from the owner questionnaire, rounds 1 and 2)
