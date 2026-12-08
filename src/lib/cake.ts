@@ -135,6 +135,25 @@ export function estimate(c: CakeConfig): Estimate {
   }
 }
 
+/**
+ * Ką galima rodyti klientui: Bento (fiksuota kaina) visada, kitus tik jei `builder.showEstimate`.
+ * `null` – kainos ir svorio nerodome, kainą patvirtina savininkė.
+ */
+export function shownEstimate(e: Estimate): { price: string; weight: string } | null {
+  if (!e.isBento && !builder.showEstimate) return null
+  // Žinomas savininkės svoris (pvz. Bento) turi pirmenybę prieš skaičiavimą.
+  const known = e.isBento
+    ? builder.roundSizes.find((s) => s.d === e.tiers[0]?.d)?.weight
+    : undefined
+  return {
+    price: formatPrice(e.priceMin, e.priceMax),
+    weight: known ?? `${formatKg(e.kg)} · ${formatServings(e.servings)}`,
+  }
+}
+
+/** Tekstas, kai kaina nerodoma. */
+export const PRICE_ON_REQUEST = 'Kainą patvirtinsime susisiekę'
+
 export const formatKg = (kg: number) => `${kg.toFixed(1).replace('.', ',')} kg`
 export const formatServings = ([a, b]: [number, number]) =>
   a === b ? `~${a} asm.` : `${a}–${b} asm.`

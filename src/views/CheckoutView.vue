@@ -5,7 +5,7 @@ import CakePreview from '@/components/CakePreview.vue'
 import PhotoTile from '@/components/PhotoTile.vue'
 import { builder } from '@/config/builder'
 import { site } from '@/config/site'
-import { describe, formatKg, formatPrice, formatServings } from '@/lib/cake'
+import { describe, PRICE_ON_REQUEST, shownEstimate } from '@/lib/cake'
 import { useOrderStore } from '@/stores/order'
 
 /*
@@ -14,6 +14,7 @@ import { useOrderStore } from '@/stores/order'
  */
 const order = useOrderStore()
 const est = computed(() => order.estimate)
+const shown = computed(() => shownEstimate(est.value))
 const rows = computed(() => describe(order.config))
 const ready = computed(() => (order.mode === 'ready' ? order.readyCake : undefined))
 /** Atidaryta tiesiogiai ar po „Išvalyti“, kai konstruktorius nebaigtas. */
@@ -33,9 +34,12 @@ const message = computed(() => {
   const lines = ['Sveiki! Norėčiau užsakyti tortą.', '']
   if (ready.value) lines.push(`Tortas: ${ready.value.name}`)
   for (const [k, v] of rows.value) lines.push(`${k}: ${v}`)
+  if (shown.value) {
+    lines.push(`Apytikslis svoris: ${shown.value.weight}`, `Kaina: ${shown.value.price}`)
+  } else {
+    lines.push('Kaina: prašau patvirtinti')
+  }
   lines.push(
-    `Apytikslis svoris: ${formatKg(est.value.kg)} (${formatServings(est.value.servings)})`,
-    `Apytikslė kaina: ${formatPrice(est.value.priceMin, est.value.priceMax)}`,
     '',
     `Data: ${order.date}`,
     `Vardas: ${order.name.trim()}`,
@@ -97,10 +101,11 @@ const box = ref<HTMLTextAreaElement | null>(null)
               <dd>{{ v }}</dd>
             </div>
           </dl>
-          <div class="totals">
-            <span>{{ formatKg(est.kg) }} · {{ formatServings(est.servings) }}</span>
-            <strong>{{ formatPrice(est.priceMin, est.priceMax) }}</strong>
+          <div v-if="shown" class="totals">
+            <span>{{ shown.weight }}</span>
+            <strong>{{ shown.price }}</strong>
           </div>
+          <p v-else class="note strong">{{ PRICE_ON_REQUEST }}.</p>
           <p class="note">{{ site.ordering.payment }}</p>
         </aside>
 
@@ -260,6 +265,10 @@ const box = ref<HTMLTextAreaElement | null>(null)
   font-family: var(--font-display);
   font-size: 2rem;
   font-weight: 600;
+}
+.note.strong {
+  font-weight: 700;
+  color: var(--ink);
 }
 .note {
   font-size: 0.82rem;

@@ -15,12 +15,25 @@ export const builder = {
   /** Torto su minimaliu papuošimu kaina (savininkė, 2026-11). */
   pricePerKg: 30,
 
+  /**
+   * Ar rodyti apskaičiuotą svorį ir kainą (išskyrus Bento, kurio kaina fiksuota).
+   * false – kol savininkė neatsiuntė lentelės „dydis → svoris“ (D42). Svoris dabar tik spėjamas
+   * pagal tūrį, o netiksli kaina gali atbaidyti klientus.
+   */
+  showEstimate: false,
+
   /** Apvalūs dydžiai pagal skersmenį. Bento turi fiksuotą kainą. */
   roundSizes: [
-    { d: 12, label: 'Bento', note: '12 cm · ~0,5–0,6 kg', fixedPrice: 15 },
+    {
+      d: 12,
+      label: 'Bento',
+      note: '12 cm · ~0,5–0,6 kg',
+      fixedPrice: 15,
+      weight: '~0,5–0,6 kg · 3–4 asm.',
+    },
     { d: 16, label: '16 cm', note: 'apie 8–10 asmenų' },
     { d: 18, label: '18 cm', note: 'apie 10–13 asmenų' },
-  ] as { d: number; label: string; note: string; fixedPrice?: number }[],
+  ] as { d: number; label: string; note: string; fixedPrice?: number; weight?: string }[],
 
   /**
    * Stačiakampis: pirmiausia standartiniai dydžiai, po jais „Kitas dydis“

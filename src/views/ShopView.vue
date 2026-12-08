@@ -4,7 +4,7 @@ import PhotoTile from '@/components/PhotoTile.vue'
 import CakeIcon from '@/components/CakeIcon.vue'
 import { readyCakes } from '@/config/builder'
 import { site } from '@/config/site'
-import { configFromReady, estimate, formatKg, formatPrice } from '@/lib/cake'
+import { configFromReady, estimate, shownEstimate } from '@/lib/cake'
 import { useOrderStore } from '@/stores/order'
 
 /*
@@ -18,7 +18,13 @@ const cards = readyCakes.map((cake) => {
   const size = e.isBento
     ? 'Bento, 12 cm'
     : `${cake.diameter} cm${cake.tiers === 2 ? ', 2 aukštai' : ''}`
-  return { cake, size, kg: formatKg(e.kg), price: formatPrice(e.priceMin, e.priceMax) }
+  // Kaina ir svoris rodomi tik Bento, kol savininkė nepatvirtino svorių lentelės (D42).
+  const shown = shownEstimate(e)
+  return {
+    cake,
+    meta: shown ? `${size} · ${shown.weight}` : size,
+    price: shown?.price ?? '',
+  }
 })
 
 function orderReady(id: string) {
@@ -45,7 +51,7 @@ const o = site.ordering
           <CakeIcon class="path-cake" />
           <span class="path-label">Susikurkite savo</span>
           <span class="path-sub"
-            >Forma, dydis, aukštai, sluoksniai ir skoniai. Kainą matysite iš karto</span
+            >Forma, dydis, aukštai, sluoksniai ir skoniai, žingsnis po žingsnio</span
           >
         </RouterLink>
       </div>
@@ -59,9 +65,10 @@ const o = site.ordering
           <div class="ready-body">
             <h3>{{ x.cake.name }}</h3>
             <p class="desc">{{ x.cake.desc }}</p>
-            <p class="meta">{{ x.size }} · {{ x.kg }}</p>
+            <p class="meta">{{ x.meta }}</p>
             <div class="ready-foot">
-              <span class="price">{{ x.price }}</span>
+              <span v-if="x.price" class="price">{{ x.price }}</span>
+              <span v-else class="on-request">Kaina susitarus</span>
               <button type="button" class="btn btn-primary" @click="orderReady(x.cake.id)">
                 Užsakyti
               </button>
@@ -191,6 +198,11 @@ const o = site.ordering
   font-family: var(--font-display);
   font-size: 1.6rem;
   font-weight: 600;
+}
+.on-request {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ink-soft);
 }
 .ready-foot .btn {
   padding: 0.6rem 1rem;

@@ -10,10 +10,9 @@ import { site } from '@/config/site'
 import {
   describe,
   estimate,
-  formatKg,
-  formatPrice,
-  formatServings,
   isBento,
+  PRICE_ON_REQUEST,
+  shownEstimate,
   resizeStack,
   type TierStack,
 } from '@/lib/cake'
@@ -30,6 +29,7 @@ const router = useRouter()
 
 const bento = computed(() => isBento(c))
 const est = computed(() => order.estimate)
+const shown = computed(() => shownEstimate(est.value))
 const tierCount = computed(() => est.value.tiers.length)
 
 const open = (s: Step) => order.unlocked(s)
@@ -75,7 +75,7 @@ function squareNote(w: number, l: number) {
     tiers: 1,
     layers: builder.defaultLayers,
   })
-  return `apie ${e.servings[0]}–${e.servings[1]} asm.`
+  return builder.showEstimate ? `apie ${e.servings[0]}–${e.servings[1]} asm.` : undefined
 }
 function setDiameter(d: number) {
   c.diameter = d
@@ -619,21 +619,21 @@ function clearAll() {
               <dd>{{ v }}</dd>
             </div>
           </dl>
-          <div class="totals">
+          <div v-if="shown && sizeKnown" class="totals">
             <div>
               <span class="t-label">Apytiksliai</span>
-              <span class="t-val">{{
-                sizeKnown
-                  ? `${formatKg(est.kg)} · ${formatServings(est.servings)}`
-                  : 'pasirinkite dydį'
-              }}</span>
+              <span class="t-val">{{ shown.weight }}</span>
             </div>
-            <div class="price">{{ sizeKnown ? formatPrice(est.priceMin, est.priceMax) : '—' }}</div>
+            <div class="price">{{ shown.price }}</div>
           </div>
-          <p class="price-note">
+          <p v-if="shown && sizeKnown" class="price-note">
             {{ est.isBento ? 'Bento kaina fiksuota.' : `Skaičiuojama ${builder.pricePerKg} €/kg.` }}
             Galutinę kainą patvirtinsime susisiekę.
           </p>
+          <div v-else class="on-request">
+            <span class="t-label">Kaina</span>
+            <p>{{ PRICE_ON_REQUEST }}: ji priklauso nuo dydžio, sluoksnių ir papuošimo.</p>
+          </div>
           <p class="price-note">
             Rekomenduojama porcija: {{ builder.servingGrams.min }}–{{ builder.servingGrams.max }} g
             vienam asmeniui.
@@ -648,8 +648,8 @@ function clearAll() {
 
     <!-- Telefone: kaina ir „Toliau“ visada matomi -->
     <div class="mobile-bar">
-      <span class="mb-price">{{ sizeKnown ? formatPrice(est.priceMin, est.priceMax) : '—' }}</span>
-      <span class="mb-kg">{{ ready ? formatKg(est.kg) : missing }}</span>
+      <span v-if="shown && sizeKnown" class="mb-price">{{ shown.price }}</span>
+      <span class="mb-kg">{{ ready ? (shown ? shown.weight : PRICE_ON_REQUEST) : missing }}</span>
       <button type="button" class="btn btn-primary" :disabled="!ready" @click="next">Toliau</button>
     </div>
   </section>
@@ -964,6 +964,11 @@ input:focus {
   font-weight: 600;
   line-height: 1;
   font-variant-numeric: tabular-nums;
+}
+.on-request p {
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-top: 0.15rem;
 }
 .price-note {
   font-size: 0.8rem;

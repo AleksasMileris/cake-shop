@@ -63,6 +63,7 @@ Details live in `DECISIONS.md` (business, product) and `DESIGN.md` (visual rules
 | D34 | 2026-12-08 | Choices are saved in the browser; "Išvalyti pasirinkimus" with second-tap confirmation. | A | active |
 | D35 | 2026-12-08 | No backend or payments yet: the order becomes a message the customer sends. | C | active |
 | D41 | 2026-12-08 | Rectangle: **standard sizes first** (10×15, 15×15, 20×30, 25×35, 30×40 ⚠ examples, with servings; small ones show a small rectangle cake is possible) plus a **"Kitas dydis"** tile that opens the custom width × length picker (10–50 cm). No contact form for sizes. A slider was considered; **buttons kept** (exact cm in one tap, easier on phones). Round sizes unchanged. | A | active |
+| D42 | 2026-12-08 | **Hide weight and price** for custom and ready-made cakes until the owner sends a size → weight table; show "Kainą patvirtinsime susisiekę" (price on request). Bento keeps its fixed 15 € and the owner's 0,5–0,6 kg. Later, show **ranges** from her table (e.g. "16 cm · ~1–1,5 kg · 30–45 €"), switched by `showEstimate` in `builder.ts`. Reason: a formula guess can scare clients off or contradict the owner's quote. | A | active |
 
 ## Product & process
 
