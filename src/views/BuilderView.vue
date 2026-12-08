@@ -97,10 +97,6 @@ watch(
   },
   { immediate: true },
 )
-
-const activeOptions = computed(() =>
-  active.value?.kind === 'f' ? builder.fillings : builder.biscuits,
-)
 const activeValue = computed(() => {
   const a = active.value
   if (!a) return ''
@@ -379,28 +375,18 @@ function next() {
 
               <div v-if="active" class="picker" role="radiogroup" :aria-label="activeTitle">
                 <p class="picker-title">{{ activeTitle }}</p>
-                <template v-if="active.kind === 'b'">
-                  <div class="chips">
-                    <button
-                      v-for="o in activeOptions"
-                      :key="o.id"
-                      type="button"
-                      role="radio"
-                      class="flavor"
-                      :class="{ on: activeValue === o.id }"
-                      :aria-checked="activeValue === o.id"
-                      @click="pickFlavor(o.id)"
-                    >
-                      <span class="sw" :style="{ background: o.color }" />{{ o.label }}
-                    </button>
-                  </div>
-                </template>
-                <template v-else>
-                  <template v-for="g in ['Kremai', 'Vaisiai ir uogos']" :key="g">
-                    <p class="group">{{ g }}</p>
+                <!-- Abu pasirinkimų rinkiniai visada sudėti į tą pačią vietą: aukštis
+                     nesikeičia, todėl puslapis nešokinėja perjungiant biskvitą ir įdarą. -->
+                <div class="panes">
+                  <div
+                    class="pane"
+                    :class="{ hidden: active.kind !== 'b' }"
+                    :inert="active.kind !== 'b'"
+                    :aria-hidden="active.kind !== 'b'"
+                  >
                     <div class="chips">
                       <button
-                        v-for="o in activeOptions.filter((x) => x.group === g)"
+                        v-for="o in builder.biscuits"
                         :key="o.id"
                         type="button"
                         role="radio"
@@ -412,8 +398,36 @@ function next() {
                         <span class="sw" :style="{ background: o.color }" />{{ o.label }}
                       </button>
                     </div>
-                  </template>
-                </template>
+                    <p class="pane-note">
+                      Kiekvienas biskvito sluoksnis gali būti kitoks, pavyzdžiui vanilinis ir
+                      šokoladinis pakaitomis.
+                    </p>
+                  </div>
+                  <div
+                    class="pane"
+                    :class="{ hidden: active.kind !== 'f' }"
+                    :inert="active.kind !== 'f'"
+                    :aria-hidden="active.kind !== 'f'"
+                  >
+                    <template v-for="g in ['Kremai', 'Vaisiai ir uogos']" :key="g">
+                      <p class="group">{{ g }}</p>
+                      <div class="chips">
+                        <button
+                          v-for="o in builder.fillings.filter((x) => x.group === g)"
+                          :key="o.id"
+                          type="button"
+                          role="radio"
+                          class="flavor"
+                          :class="{ on: activeValue === o.id }"
+                          :aria-checked="activeValue === o.id"
+                          @click="pickFlavor(o.id)"
+                        >
+                          <span class="sw" :style="{ background: o.color }" />{{ o.label }}
+                        </button>
+                      </div>
+                    </template>
+                  </div>
+                </div>
               </div>
             </template>
           </li>
@@ -670,6 +684,24 @@ function next() {
 }
 .picker-title {
   font-weight: 700;
+}
+/* abu rinkiniai vienoje gardelės ląstelėje: aukštis = didesnio aukštis */
+.panes {
+  display: grid;
+}
+.pane {
+  grid-area: 1 / 1;
+  display: grid;
+  gap: 0.6rem;
+  align-content: start;
+}
+.pane.hidden {
+  visibility: hidden;
+}
+.pane-note {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  max-width: 46ch;
 }
 .group {
   font-size: 0.72rem;

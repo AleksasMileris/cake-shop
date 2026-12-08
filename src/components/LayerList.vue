@@ -88,7 +88,8 @@ const isActive = (kind: 'b' | 'f', index: number) =>
   gap: 0.5rem;
   padding: 0.45rem 0.7rem;
   border: 1.5px solid var(--line);
-  border-radius: 10px;
+  /* biskvitas: suapvalintas, bet kampuotas, kaip keptas lakštas */
+  border-radius: 6px;
   background: var(--bone);
   color: var(--ink);
   font: inherit;
@@ -96,7 +97,9 @@ const isActive = (kind: 'b' | 'f', index: number) =>
   text-align: left;
   cursor: pointer;
 }
+/* įdaras: visiškai apvalus, kaip kremo sluoksnis */
 .row.filling {
+  border-radius: 999px;
   padding-block: 0.3rem;
   margin-inline: 0.6rem;
   width: calc(100% - 1.2rem);
@@ -115,10 +118,13 @@ const isActive = (kind: 'b' | 'f', index: number) =>
   place-items: center;
   width: 22px;
   height: 22px;
-  border-radius: 50%;
+  border-radius: 5px;
   background: var(--soft);
   font-size: 0.72rem;
   font-weight: 700;
+}
+.row.filling .num {
+  border-radius: 50%;
 }
 .row.on .num {
   background: var(--accent);
