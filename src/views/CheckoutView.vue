@@ -16,6 +16,8 @@ const order = useOrderStore()
 const est = computed(() => order.estimate)
 const rows = computed(() => describe(order.config))
 const ready = computed(() => (order.mode === 'ready' ? order.readyCake : undefined))
+/** Atidaryta tiesiogiai ar po „Išvalyti“, kai konstruktorius nebaigtas. */
+const incomplete = computed(() => order.mode === 'custom' && !order.allDone())
 
 const minDate = (() => {
   const d = new Date()
@@ -73,7 +75,15 @@ const box = ref<HTMLTextAreaElement | null>(null)
       >
       <h1 class="title">Data ir kontaktai</h1>
 
-      <div class="layout">
+      <div v-if="incomplete" class="incomplete">
+        <p>Tortas dar nesukurtas iki galo.</p>
+        <RouterLink to="/parduotuve/kurti" class="btn btn-primary"
+          >Grįžti į konstruktorių</RouterLink
+        >
+        <RouterLink to="/parduotuve" class="btn btn-ghost">Rinktis iš mūsų tortų</RouterLink>
+      </div>
+
+      <div v-else class="layout">
         <!-- Torto santrauka -->
         <aside class="cake">
           <div v-if="ready" class="ready-photo">
@@ -326,6 +336,20 @@ textarea:focus {
   color: var(--ink-soft);
   text-decoration: underline;
   cursor: pointer;
+}
+.incomplete {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  background: var(--bone-light);
+}
+.incomplete p {
+  flex-basis: 100%;
+  font-weight: 700;
 }
 @media (max-width: 860px) {
   .layout {

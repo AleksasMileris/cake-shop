@@ -28,26 +28,7 @@ Still missing: the actual phone number, email, Facebook link and pickup address 
 
 ## Design
 
-- Colors: **"Espresso"**, chosen by the owner (Dec 2026) from three options (A berry red, B gold, C espresso; comparison image `../spalvu-variantai.png`). Ivory/bone base, near-black brown accent (`--accent: #2b211c`) for buttons, prices and the badge, gold for details and the cake icing.
-- **Fonts: keep Cormorant Garamond + Nunito Sans** (Dec 2026). Shortlist if a change is ever needed: **Marcellus + Mulish** and **Fraunces + Manrope** (from the six pairs in https://claude.ai/artifact/K7eC724WdXWb9Ji5eHoUXt). Fonts are set via `--font-display` / `--font-body` in `main.css` plus the Google Fonts link in `index.html`.
-- All colors live as tokens at the top of `src/assets/main.css` with neutral names (`--accent`, `--soft`, `--icing`, `--gold`…). A future palette change is a one-file edit.
-- **Rounded corners are wanted.** What is not wanted is the Bootstrap look. **No UI libraries**: all CSS is hand-written.
-- **No decorative motion**: no burger→X morphing, no sliding panels, no wiggling icons.
-- The **first home-page version** is the preferred look: arched hero photo with round rotated "Rankų darbas" badge, product cards with icon circles, pink "Kaip užsisakyti" section.
-- Distinctiveness (so competitors can't say "we have the same site") should come from a real logo, one signature color and a consistent photo style. Revisit once these exist.
-
-## Navigation & layout
-
-- Header spans the **full screen width**: **☰ Meniu on the left** (plain dropdown list), **brand centered**, **cake-shaped "Užsakyti" button on the right** (`src/components/CakeButton.vue`).
-- **One order button only.** "Parduotuvė" and "Užsakyti" were merged: both meant "I want a cake". It leads to `/parduotuve`, which shows how to order now and later holds the cake builder.
-- The home page holds everything; other pages live in the dropdown: Pradžia, Tortai ir skoniai (`/meniu`), Įmonėms (`/imonems`), Kontaktai.
-- Page content keeps a readable max width (1120px); only the header is full width.
-
-**Rejected (do not suggest again):**
-- Top tabs that only scroll the page: they look like they open new pages.
-- Left "Turinys" chapter outline: looked wrong. (`src/components/ChapterOutline.vue` is kept but unused.)
-- Dots on the right, chapter strip under the header, floating bottom pill, progress line + big menu (compared in https://claude.ai/artifact/Lat5JpfnAVuKci3D7muwrK).
-- Square corners everywhere.
+All visual rules (colors, fonts, shapes, motion, navigation, rejected options) are in **`DESIGN.md`**. Comparisons used for the decisions: navigation https://claude.ai/artifact/Lat5JpfnAVuKci3D7muwrK, fonts https://claude.ai/artifact/K7eC724WdXWb9Ji5eHoUXt, colors `../spalvu-variantai.png`.
 
 ## Product & tech direction
 
@@ -60,6 +41,7 @@ Still missing: the actual phone number, email, Facebook link and pickup address 
 - **Flavors per layer and per tier:** every biscuit layer and every filling layer can differ (e.g. vanilla / chocolate / vanilla; mango / strawberry / chocolate). Two-tier cakes show the bottom and top tier side by side, each with its own layers. To stay quick, the first pick fills all empty layers of that type, and "Tokie patys skoniai kaip apačioje" copies the bottom tier to the top. Fillings = creams + fruit/berry options in one list.
 - The live **side-view drawing** stays flat (a 3D cake was judged overkill), with layers numbered 1 = bottom, the selected layer outlined, and unchosen layers hatched. Next to it are the estimated weight, **servings as a range at 150–200 g per person**, and the price: 30 €/kg plus decoration extras, while bento has a fixed price.
 - **Weight estimate:** biscuit layer 2 cm, cream 1 cm, coating 0,5 cm, density 0,65 g/cm³. Checked against the owner's numbers: 16 cm ≈ 1,5 kg, bento ≈ 0,6 kg. All options and these factors live in `src/config/builder.ts`; the math is in `src/lib/cake.ts`; order state is in the Pinia store `src/stores/order.ts`.
+- **Choices persist** in `localStorage` (key `saldi-akimirka-uzsakymas-v1`, see `persistOrder` in `src/stores/order.ts`); "Išvalyti pasirinkimus" resets the builder. Checkout sends people back to the builder if it isn't finished.
 - **No backend or payments yet.** Checkout builds the order as a message the customer copies and sends via Instagram (or email once one is set). The owner confirms the price and date. No deposit (owner, 2026-11-25).
 - **Placeholders (⚠ in `builder.ts`):** the fillings list (strawberry, raspberry, forest berries, caramel) and the 4 ready-made cakes are examples. Biscuits and creams come from the owner's answers.
 - **Questions for the owner about the builder:** other biscuits, and whether she makes "paplotėliai" (thin baked layers, honey-cake style); real filling list; can biscuits be mixed in one cake; other round sizes (20/22/24 cm?); rectangle min/max; which two-tier size combinations, and whether two tiers also cost 30 €/kg; 5 layers possible?; bento layers and flavor choice; list of base decorations with prices; which 4–8 cakes to show as ready-made (photo + recipe).
@@ -77,5 +59,4 @@ Still missing: the actual phone number, email, Facebook link and pickup address 
 - If the page shows styles that don't match the files (even after a hard reload), the long-running Vite dev server is stale: stop it and run `npm run dev` again.
 - Don't split one file edit into "delete block" + "append block" while the Vite dev server runs: it may cache the half-written file (blank page, "does not provide an export"). Fix: `touch` the file and reload.
 - On this Windows machine, very long Bash heredocs can fail to parse; write large files with the editor/Write tool instead. Python is not installed.
-- Requests are often short and mixed English/Lithuanian. When a word is ambiguous (e.g. "menu" = the ☰ dropdown, not the `/meniu` page), ask or state the interpretation first.
-- Showing options as a live comparison page worked well for deciding, but the final choice was the simplest one.
+- How to work with Aleksas (language, ambiguity, git, the owner) is in `../notes/working-style.md`.

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, useId } from 'vue'
 import { builder } from '@/config/builder'
 import { estimate, type CakeConfig } from '@/lib/cake'
 
@@ -11,6 +11,7 @@ export type ActiveLayer = { tier: number; kind: 'b' | 'f'; index: number } | nul
 
 const props = defineProps<{ config: CakeConfig; active?: ActiveLayer; numbered?: boolean }>()
 
+const uid = useId()
 const W = 300
 const BASE = 196
 const MAX_W = 230
@@ -101,7 +102,7 @@ const sizeLabel = computed(() => {
     >
       <defs>
         <pattern
-          id="empty-layer"
+          :id="`${uid}-empty`"
           width="6"
           height="6"
           patternUnits="userSpaceOnUse"
@@ -110,7 +111,7 @@ const sizeLabel = computed(() => {
           <rect width="6" height="6" class="empty-bg" />
           <rect width="1.5" height="6" class="empty-line" />
         </pattern>
-        <clipPath v-for="t in drawing.tiers" :id="`tier-${t.ti}`" :key="t.ti">
+        <clipPath v-for="t in drawing.tiers" :id="`${uid}-tier-${t.ti}`" :key="t.ti">
           <rect :x="t.x" :y="t.y" :width="t.w" :height="t.h" :rx="t.rx" />
         </clipPath>
       </defs>
@@ -125,7 +126,7 @@ const sizeLabel = computed(() => {
       />
 
       <g v-for="t in drawing.tiers" :key="t.ti">
-        <g :clip-path="`url(#tier-${t.ti})`">
+        <g :clip-path="`url(#${uid}-tier-${t.ti})`">
           <rect :x="t.x" :y="t.coat.y" :width="t.w" :height="t.coat.h + 0.5" class="coat" />
           <rect
             v-for="b in t.bands"
@@ -134,7 +135,7 @@ const sizeLabel = computed(() => {
             :y="b.y"
             :width="t.w"
             :height="b.h + 0.5"
-            :fill="b.empty ? 'url(#empty-layer)' : b.fill"
+            :fill="b.empty ? `url(#${uid}-empty)` : b.fill"
           />
         </g>
         <rect :x="t.x" :y="t.y" :width="t.w" :height="t.h" :rx="t.rx" class="outline" />

@@ -171,6 +171,35 @@ const missing = computed(() => {
 function next() {
   if (ready.value) router.push('/parduotuve/uzsakymas')
 }
+
+/* ---------- telefono aukšto perjungiklis ---------- */
+/** Kuris aukštas rodomas telefone: seka aktyvų sluoksnį. */
+const shownTier = computed(() => active.value?.tier ?? 0)
+function showTier(t: number) {
+  if (shownTier.value === t) return
+  const s = c.stack[t]!
+  const i = s.biscuits.findIndex((v) => !v)
+  active.value = { tier: t, kind: 'b', index: i === -1 ? 0 : i }
+}
+
+/* ---------- išvalymas ---------- */
+const hasChoices = computed(() => order.done.shape)
+const confirmClear = ref(false)
+let confirmTimer: ReturnType<typeof setTimeout> | undefined
+
+/** Du paspaudimai: pirmas paprašo patvirtinimo, antras išvalo. Saugo nuo atsitiktinio paspaudimo. */
+function clearAll() {
+  if (!confirmClear.value) {
+    confirmClear.value = true
+    confirmTimer = setTimeout(() => (confirmClear.value = false), 4000)
+    return
+  }
+  clearTimeout(confirmTimer)
+  confirmClear.value = false
+  order.resetBuilder()
+  active.value = null
+  window.scrollTo({ top: 0 })
+}
 </script>
 
 <template>
@@ -351,15 +380,38 @@ function next() {
                 Paspauskite sluoksnį ir pasirinkite jo skonį. Pirmas pasirinkimas pritaikomas
                 visiems tušiems sluoksniams, vėliau bet kurį galite pakeisti.
               </p>
+              <!-- Telefone santrauka yra puslapio apačioje, todėl tortas su numeriais rodomas čia -->
+              <div class="phone-preview">
+                <CakePreview :config="c" :active="active" numbered />
+              </div>
+              <!-- Telefone du aukštai rodomi po vieną, kad pasirinkimai būtų iškart po sluoksniais -->
+              <div v-if="tierCount === 2" class="tier-switch" role="tablist" aria-label="Aukštas">
+                <button
+                  v-for="(name, t) in ['Apatinis', 'Viršutinis']"
+                  :key="t"
+                  type="button"
+                  role="tab"
+                  :aria-selected="shownTier === t"
+                  :class="{ on: shownTier === t }"
+                  @click="showTier(t)"
+                >
+                  {{ name }} aukštas
+                </button>
+              </div>
               <div class="tiers-grid" :class="{ two: tierCount === 2 }">
                 <LayerList
+                  :class="{ 'phone-off': tierCount === 2 && shownTier !== 0 }"
                   :tier="0"
                   :title="tierCount === 2 ? 'Apatinis aukštas' : 'Sluoksniai'"
                   :stack="c.stack[0]!"
                   :active="active"
                   @select="(kind, index) => (active = { tier: 0, kind, index })"
                 />
-                <div v-if="tierCount === 2" class="tier-col">
+                <div
+                  v-if="tierCount === 2"
+                  class="tier-col"
+                  :class="{ 'phone-off': shownTier !== 1 }"
+                >
                   <LayerList
                     :tier="1"
                     title="Viršutinis aukštas"
@@ -481,6 +533,18 @@ function next() {
 
         <!-- SANTRAUKA -->
         <aside class="summary" aria-label="Jūsų tortas">
+          <div class="summary-head">
+            <span class="t-label">Jūsų tortas</span>
+            <button
+              v-if="hasChoices"
+              type="button"
+              class="clear"
+              :class="{ confirm: confirmClear }"
+              @click="clearAll"
+            >
+              {{ confirmClear ? 'Tikrai išvalyti? Spauskite dar kartą' : 'Išvalyti pasirinkimus' }}
+            </button>
+          </div>
           <CakePreview
             :config="c"
             :active="open('flavors') ? active : null"
@@ -842,10 +906,49 @@ input:focus {
 .mobile-bar {
   display: none;
 }
+.summary-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 28px;
+}
+.clear {
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.clear:hover {
+  border-color: var(--ink-soft);
+  color: var(--ink);
+}
+.clear.confirm {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+.phone-preview {
+  display: none;
+}
+.tier-switch {
+  display: none;
+}
 
 @media (max-width: 960px) {
   .layout {
     grid-template-columns: 1fr;
+  }
+  .phone-preview {
+    display: block;
+    max-width: 320px;
+    width: 100%;
+    margin: 0 auto;
   }
   .summary {
     position: static;
@@ -881,6 +984,36 @@ input:focus {
 @media (max-width: 640px) {
   .tiers-grid.two {
     grid-template-columns: 1fr;
+  }
+  .phone-off {
+    display: none;
+  }
+  /* perjungiklis jau rodo aukšto pavadinimą */
+  .tiers-grid.two :deep(.tier-title) {
+    display: none;
+  }
+  .tier-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 4px;
+    gap: 4px;
+    border-radius: 999px;
+    background: var(--soft);
+  }
+  .tier-switch button {
+    border: 0;
+    border-radius: 999px;
+    padding: 0.55rem 0.5rem;
+    background: transparent;
+    color: var(--ink-soft);
+    font: inherit;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+  .tier-switch button.on {
+    background: var(--accent);
+    color: var(--accent-ink);
   }
 }
 @media (max-width: 560px) {
