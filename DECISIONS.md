@@ -62,3 +62,12 @@ All visual rules (colors, fonts, shapes, motion, navigation, rejected options) a
 - Don't split one file edit into "delete block" + "append block" while the Vite dev server runs: it may cache the half-written file (blank page, "does not provide an export"). Fix: `touch` the file and reload.
 - On this Windows machine, very long Bash heredocs can fail to parse; write large files with the editor/Write tool instead. Python is not installed.
 - How to work with Aleksas (language, ambiguity, git, the owner) is in `../notes/working-style.md`.
+
+## Next up (to-do)
+
+- **Redesign the flavor step (D44)**, requested 2026-12-10. Observations from the user's screenshot:
+  - The choices box is much taller than the 3 biscuit options need (its height is fixed for the 11 filling options, see D32), so it looks half empty.
+  - The two tier lists plus the box below take a lot of vertical space.
+  - The layer rows still read as form fields more than as a cake.
+  - "Tokie patys skoniai kaip apačioje" floats between the columns.
+  Bring options as a comparison page first (preference: undecided → options artifact), and keep D29 / D32 / "no jumping" in mind.
